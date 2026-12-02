@@ -15,10 +15,12 @@
 					{% if siteSettings.mail|length or siteSettings.phone|length %}
 						<div class="mt-6 space-y-2">
 							{% if siteSettings.mail|length %}
-								<div class="">
-									{{ icon('envelope') }} 
-									<a class="no-underline hover:underline" href="mailto:{{siteSettings.mail}}">{{siteSettings.mail}}</a>
-								</div>
+								{% apply enkode_emails %}
+									<div class="">
+										{{ icon('envelope') }} 
+										<a class="no-underline hover:underline" href="mailto:{{siteSettings.mail}}">{{siteSettings.mail}}</a>
+									</div>
+								{% endapply %}
 							{% endif %}
 							{% if siteSettings.phone|length %}
 								<div class="">
