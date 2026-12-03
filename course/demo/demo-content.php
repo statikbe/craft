@@ -13,6 +13,11 @@
  * Options:
  *   --refresh            write the demo field values again on the entries this script owns (back to the base state)
  *   --state=<video>      put one entry in the state a video starts from, e.g. --state=3.1 (3.1, 3.4, default, 6.4, 4 = Kempen + Ardennen for part 4, 12 = Wandelen met de hond for part 12: see the end of the script)
+ *   --lang=en            write the English demo content on the EN site instead (needs the Dutch run first: same entries,
+ *                        same assets). Every Dutch string goes through the dictionary demo-content.en.php.
+ *   --collect            with --lang=en: save nothing, write the strings missing from the dictionary to
+ *                        storage/runtime/demo-missing.json
+ *   --folders-only       only rename the asset folders to the language's names (the course resets use it)
  *
  * Images are read from storage/runtime/demo-images/ (run.sh copies course/demo/images there).
  */
@@ -30,9 +35,13 @@ const NL = 1;
 const IMG_DIR = '/var/www/html/storage/runtime/demo-images';
 const BACKUP = '/var/www/html/storage/runtime/demo-backup.json';
 
-$opts = getopt('', ['refresh', 'state:']);
+$opts = getopt('', ['refresh', 'state:', 'lang:', 'collect', 'folders-only']);
 $REFRESH = isset($opts['refresh']);
 $STATE = $opts['state'] ?? null;
+$EN = ($opts['lang'] ?? 'nl') === 'en';
+$COLLECT = $EN && isset($opts['collect']);
+if ($COLLECT) $REFRESH = true; // walk every builder, so every string is collected
+define('SITE', $EN ? 3 : NL);
 
 $log = function(string $msg) { echo $msg . PHP_EOL; };
 $fail = function(string $msg) { fwrite(STDERR, "✗ $msg" . PHP_EOL); };
@@ -42,17 +51,90 @@ $admin = User::find()->admin(true)->status(null)->orderBy('id')->one();
 try { Craft::$app->getUser()->setIdentity($admin); } catch (\Throwable) {}
 
 // ============================================================================
+// English: the dictionary (Dutch → English) and the translation helpers
+// ============================================================================
+
+$DICT = $EN ? (include __DIR__ . '/demo-content.en.php') : [];
+$MISSING = [];
+/** Translates one string (EN only). Element references ({entry:12@1:url}) are matched as placeholders and pointed at the EN site. */
+$tr = function($s) use ($EN, &$DICT, &$MISSING) {
+    if (!$EN || !is_string($s) || trim(strip_tags($s)) === '' || is_numeric(trim($s))) return $s;
+    $refs = [];
+    $key = preg_replace_callback('/\{(entry|asset):(\d+)@\d+:url\}/', function($m) use (&$refs) { $refs[] = "{{$m[1]}:{$m[2]}@3:url}"; return '{ref' . (count($refs) - 1) . '}'; }, $s);
+    $out = $DICT[$key] ?? null;
+    if ($out === null && preg_match('#^<p>(.*)</p>$#s', $key, $m) && isset($DICT[$m[1]])) $out = '<p>' . $DICT[$m[1]] . '</p>';
+    if ($out === null) { $MISSING[$key] = ''; return $s; }
+    foreach ($refs as $i => $r) $out = str_replace('{ref' . $i . '}', $r, $out);
+    return $out;
+};
+// Field keys whose string values are text to translate (everything else: handles, classes, layouts, URLs, dates)
+const TEXT_KEYS = ['blockTitle', 'text', 'intro', 'heading', 'numberLabel', 'authorName', 'authorRole', 'tableCaption', 'videoCaption',
+    'table', 'location', 'price', 'organisation', 'label', 'jobTitle', 'title', 'message'];
+$trFields = function(array $a) use (&$trFields, $tr): array {
+    foreach ($a as $k => $v) {
+        if (is_array($v)) $a[$k] = $trFields($v);
+        elseif (is_string($v) && in_array($k, TEXT_KEYS, true)) $a[$k] = $tr($v);
+    }
+    return $a;
+};
+/** English slug: from the dictionary ("slug:<dutch slug>") or the English title. */
+$enSlug = fn(string $nlSlug, string $enTitle) => $GLOBALS['DICT_SLUGS'][$nlSlug] ?? StringHelper::toKebabCase($enTitle);
+$GLOBALS['DICT_SLUGS'] = [];
+foreach ($DICT as $k => $v) if (str_starts_with($k, 'slug:')) $GLOBALS['DICT_SLUGS'][substr($k, 5)] = $v;
+
+// Asset folders are shared by the sites: the English takes show English folder names, the Dutch ones Dutch names
+const FOLDERS_EN = ['Wandelroutes' => 'Routes', 'Heideroute' => 'Heath', 'Wandeldag' => 'Outings', 'Nieuws' => 'News',
+    'Agenda' => 'Calendar', 'Documenten' => 'Documents', 'Algemeen' => 'General'];
+$folderName = fn(string $nl) => $EN ? (FOLDERS_EN[$nl] ?? $nl) : $nl;
+(function() use ($EN, $log, $COLLECT) {
+    if ($COLLECT) return;
+    $vol = Craft::$app->getVolumes()->getVolumeByHandle('publicFiles');
+    $root = Craft::$app->getAssets()->getRootFolderByVolumeId($vol->id);
+    $renamed = [];
+    foreach (FOLDERS_EN as $nl => $en) {
+        [$from, $to] = $EN ? [$nl, $en] : [$en, $nl];
+        $f = Craft::$app->getAssets()->findFolder(['parentId' => $root->id, 'name' => $from]);
+        if ($f && !Craft::$app->getAssets()->findFolder(['parentId' => $root->id, 'name' => $to])) {
+            Craft::$app->getAssets()->renameFolderById($f->id, $to);
+            $renamed[] = "$from → $to";
+        }
+    }
+    if ($renamed) $log('✓ Asset folders: ' . implode(', ', $renamed));
+})();
+if (isset($opts['folders-only'])) { $log('Done.'); return; }
+
+// ============================================================================
 // Assets
 // ============================================================================
 
 $volume = Craft::$app->getVolumes()->getVolumeByHandle('publicFiles');
 $folder = fn(string $path) => trim($path, '/') === '' ? Craft::$app->getAssets()->getRootFolderByVolumeId($volume->id)
-    : Craft::$app->getAssets()->ensureFolderByFullPathAndVolume(trim($path, '/') . '/', $volume);
+    // English: only look the folder up (whatever its current name), never create one; the assets come from the Dutch run
+    : ($EN ? (Craft::$app->getAssets()->findFolder(['volumeId' => $volume->id, 'path' => $folderName(trim($path, '/')) . '/'])
+        ?? Craft::$app->getAssets()->findFolder(['volumeId' => $volume->id, 'path' => trim($path, '/') . '/'])
+        ?? Craft::$app->getAssets()->getRootFolderByVolumeId($volume->id))
+    : Craft::$app->getAssets()->ensureFolderByFullPathAndVolume($folderName(trim($path, '/')) . '/', $volume));
 
 /** Imports (or finds) an asset; $meta: title, alt, caption, copyright, focal ([x, y]). Meta is only written on create or --refresh. */
-$asset = function(string $folderPath, string $file, array $meta = []) use ($folder, $elements, $REFRESH, $fail): ?int {
+$asset = function(string $folderPath, string $file, array $meta = []) use ($folder, $elements, $REFRESH, $fail, $EN, $COLLECT, $tr): ?int {
     $f = $folder($folderPath);
     $a = Asset::find()->folderId($f->id)->filename($file)->one();
+    if ($EN) {
+        // English: title, alt text and caption on the EN site (the asset itself comes from the Dutch run)
+        $a ??= Asset::find()->volumeId($f->volumeId)->filename($file)->one();
+        if (!$a) { $fail("Asset $file missing: run the Dutch demo content first"); return null; }
+        $nl = Asset::find()->id($a->id)->siteId(NL)->one();
+        $en = Asset::find()->id($a->id)->siteId(3)->one();
+        $title = $tr($meta['title'] ?? $nl->title);
+        if ($en && ($en->title !== $title || $REFRESH)) {
+            $en->title = $title;
+            $en->alt = isset($meta['alt']) ? $tr($meta['alt']) : null;
+            $en->setFieldValue('imageCaption', isset($meta['caption']) ? $tr($meta['caption']) : null);
+            $en->setFieldValue('imageCopyright', isset($meta['copyright']) ? $tr($meta['copyright']) : null);
+            if (!$COLLECT && !$elements->saveElement($en)) $fail("Asset $file (EN): " . implode(' ', $en->getFirstErrors()));
+        }
+        return $a->id;
+    }
     $isNew = !$a;
     if ($isNew) {
         $src = IMG_DIR . '/' . $file;
@@ -131,8 +213,23 @@ $log('✓ Assets: ' . count(array_filter($A)) . ' of ' . count($A));
 // ============================================================================
 
 /** Finds an entry by section + slug (any status, also disabled for the site), or creates it. Returns [entry, isNew]. */
-$findOrCreate = function(string $section, string $slug, string $title, array $attrs = []) use ($elements, $admin, $fail): array {
+$findOrCreate = function(string $section, string $slug, string $title, array $attrs = []) use ($elements, $admin, $fail, $EN, $COLLECT, $tr, $trFields, $enSlug): array {
     $e = Entry::find()->section($section)->slug($slug)->siteId(NL)->status(null)->one();
+    if ($EN) {
+        // English: the same entry on the EN site. "New" = not yet English (still disabled there, or still the Dutch title).
+        if (!$e) { $fail("$section/$slug: missing, run the Dutch demo content first"); return [null, false]; }
+        $en = Entry::find()->id($e->id)->siteId(3)->status(null)->one();
+        if (!$en) { $fail("$section/$slug: not on the EN site"); return [null, false]; }
+        $enTitle = $title !== '' ? $tr($title) : null;
+        $isNew = !$en->getEnabledForSite() || ($enTitle !== null && $en->title !== $enTitle);
+        if ($isNew && !$COLLECT) {
+            if ($enTitle !== null) { $en->title = $enTitle; $en->slug = $enSlug($slug, $enTitle); }
+            $en->setEnabledForSite(true);
+            foreach ($trFields($attrs['fields'] ?? []) as $h => $v) $en->setFieldValue($h, $v);
+            if (!$elements->saveElement($en)) { $fail("$section/$slug (EN): " . json_encode($en->getErrors())); return [null, false]; }
+        } elseif ($COLLECT) $trFields($attrs['fields'] ?? []);
+        return [$en, $isNew];
+    }
     if ($e) return [$e, false];
     $s = Craft::$app->getEntries()->getSectionByHandle($section);
     $e = new Entry();
@@ -150,15 +247,18 @@ $findOrCreate = function(string $section, string $slug, string $title, array $at
     return [$e, true];
 };
 
-$save = function(Entry $e, array $fields, array $attrs = []) use ($elements, $fail): bool {
+$save = function(?Entry $e, array $fields, array $attrs = [], bool $raw = false) use ($elements, $fail, $EN, $COLLECT, $tr, $trFields): bool {
+    if (!$e) return false;
+    if ($EN && !$raw) { $fields = $trFields($fields); if (isset($attrs['title'])) $attrs['title'] = $tr($attrs['title']); }
+    if ($COLLECT) return true;
     foreach ($attrs as $k => $v) $e->$k = $v;
     $e->setFieldValues($fields);
     if (!$elements->saveElement($e)) { $fail("{$e->title}: " . json_encode($e->getErrors())); return false; }
     return true;
 };
 
-$ref = fn(?Entry $e) => $e ? "{entry:{$e->id}@" . NL . ":url}" : '#';
-$aref = fn(?int $id) => "{asset:$id@" . NL . ":url}";
+$ref = fn(?Entry $e) => $e ? "{entry:{$e->id}@" . SITE . ":url}" : '#';
+$aref = fn(?int $id) => "{asset:$id@" . SITE . ":url}";
 
 /** A Link field value. $to: Entry, ['asset' => id], or a URL / mailto: / tel: string. */
 $link = function($to, ?string $label = null, bool $blank = false, ?string $anchor = null) use ($ref, $aref): ?array {
@@ -278,7 +378,7 @@ foreach ([
 }
 $log('✓ Partners: ' . implode(', ', array_map(fn($e) => $e?->title, $PA)));
 
-$contactForm = verbb\formie\elements\Form::find()->handle('contact_NL')->one();
+$contactForm = verbb\formie\elements\Form::find()->handle($EN ? 'contact_EN' : 'contact_NL')->one();
 $formId = $contactForm?->id;
 
 // ============================================================================
@@ -286,6 +386,7 @@ $formId = $contactForm?->id;
 // ============================================================================
 
 $overOns = Entry::find()->section('pages')->slug('over-ons')->siteId(NL)->status(null)->one(); // existing page, not changed
+if ($overOns && $EN) $overOns = Entry::find()->id($overOns->id)->siteId(3)->status(null)->one();
 
 $page('wandelroutes', 'Wandelroutes', 'wandelroutes');
 $page('heideroute', 'Heideroute', 'heideroute', ['parent' => $P['wandelroutes']]);
@@ -309,8 +410,8 @@ $page('vacatures', 'Vacatures', 'vacatures');
 $page('hond', 'Wandelen met de hond', 'wandelen-met-de-hond', ['allSites' => true]);
 $page('testAfbeelding', 'Fotowandeling op de heide', 'fotowandeling-op-de-heide');
 
-$newsOverview = Entry::find()->section('newsOverview')->siteId(NL)->one();
-$agenda = Entry::find()->section('calendarOverview')->siteId(NL)->one();
+$newsOverview = Entry::find()->section('newsOverview')->siteId(SITE)->one();
+$agenda = Entry::find()->section('calendarOverview')->siteId(SITE)->one();
 
 $intro = fn(string $s) => "<p>$s</p>";
 
@@ -495,11 +596,14 @@ if ($fill('hond')) {
         $row('halves', [$text('Neem water mee', '<p>Onderweg is er weinig water voor honden. Een drinkbakje in je rugzak is geen overbodige luxe.</p>'), $image($A['bospad.jpg'])]),
     ];
     $common = ['headerImage' => [$A['bosroute.jpg']], 'intro' => $intro('Wandelen met je hond: waar het mag, en waar je hem beter aan de leiband houdt.')];
-    foreach ([2, 3] as $siteId) {
+    // Dutch: FR and EN get the Dutch text. English (EN → FR/NL in part 12): only with --state=12/12b do FR and NL get
+    // the English text, so a normal English run leaves the Dutch site alone.
+    $others = $EN ? (in_array($STATE, ['12', '12b'], true) ? [NL, 2] : []) : [2, 3];
+    foreach ($others as $siteId) {
         $s = Entry::find()->id($h->id)->siteId($siteId)->status(null)->one();
-        if ($s) $save($s, $common + ['contentBuilder' => $rows($hondRows)], ['title' => 'Wandelen met de hond', 'slug' => 'wandelen-met-de-hond', 'enabledForSite' => true]);
+        if ($s) $save($s, $common + ['contentBuilder' => $rows($hondRows)], ['title' => 'Wandelen met de hond', 'slug' => ($EN && $siteId !== NL) ? $enSlug('wandelen-met-de-hond', $tr('Wandelen met de hond')) : 'wandelen-met-de-hond', 'enabledForSite' => true]);
     }
-    $nl = Entry::find()->id($h->id)->siteId(NL)->status(null)->one();
+    $nl = Entry::find()->id($h->id)->siteId(SITE)->status(null)->one();
     $save($nl, $common + ['contentBuilder' => $rows(array_merge($hondRows, [
         $row('full', [$text('Waar mag je hond los lopen?', '<p>In de hondenzone naast de parking mag je hond vrij rondlopen. Op de routes zelf blijft hij aan de leiband.</p>')]),
     ]))]);
@@ -509,15 +613,17 @@ if ($STATE === '12b') {
     $fr = Entry::find()->id($P['hond']->id)->siteId(2)->status(null)->one();
     $save($fr, ['intro' => $intro('Promener ton chien : où il peut courir, et où il reste en laisse.'),
         'contentBuilder' => $rows([$row('full', [$text('Chiens bienvenus', '<p>Ton chien est le bienvenu sur toutes nos promenades, en laisse.</p>')])])],
-        ['title' => 'Promener son chien', 'slug' => 'promener-son-chien']);
+        ['title' => 'Promener son chien', 'slug' => 'promener-son-chien'], true);
 }
 // ============================================================================
 // The base install's own pages, in the organisation's voice. Filled when they still hold the base install's content
 // (no header image / English title / lorem), or with --refresh.
 // ============================================================================
 
-$single = fn(string $section) => Entry::find()->section($section)->siteId(NL)->status(null)->one();
+$single = fn(string $section) => Entry::find()->section($section)->siteId(SITE)->status(null)->one();
 $noHeader = fn(?Entry $e) => $e && $e->getFieldLayout()->getFieldByHandle('headerImage') && !$e->headerImage->exists();
+// No content rows yet (on EN the base install's titles are already English, so a title check alone misses these pages)
+$noRows = fn(?Entry $e) => $e && $e->getFieldLayout()->getFieldByHandle('contentBuilder') && !$e->contentBuilder->exists();
 $light = ['backgroundColor' => 'section--light'];
 /** Overview column that fills itself with the newest news / events. */
 $overviewDyn = fn(string $title, string $option, ?Entry $to, string $label) => ['type' => 'cellOverview', 'fields' => [
@@ -566,7 +672,7 @@ if ($overOns) {
 // --- Home: hero + rows -------------------------------------------------------
 $home = $single('home');
 $contactPage = $single('contact');
-if ($home && (($home->hero?->heading ?? null) !== 'Stap mee door heide en bos' || $REFRESH)) {
+if ($home && (($home->hero?->heading ?? null) !== $tr('Stap mee door heide en bos') || $REFRESH)) {
     $save($home, [
         'hero' => ['fields' => [
             'heading' => 'Stap mee door heide en bos',
@@ -591,7 +697,7 @@ if ($home && (($home->hero?->heading ?? null) !== 'Stap mee door heide en bos' |
 
 // --- Contact: intro, the form Contact_NL, a row with practical info ----------
 $contactIntro = 'Een vraag over een route, een begeleide wandeling voor je school of vereniging, of wil je vrijwilliger worden? Laat het ons weten. We antwoorden binnen twee werkdagen.';
-if ($contactPage && (strip_tags((string)$contactPage->intro) !== $contactIntro || $REFRESH)) $save($contactPage, [
+if ($contactPage && (strip_tags((string)$contactPage->intro) !== strip_tags($tr($contactIntro)) || $REFRESH)) $save($contactPage, [
     'intro' => $intro($contactIntro),
     'form' => array_filter([$formId]),
     'contentBuilder' => $rows([$row('full', [$text('Langskomen', '<p>Het secretariaat van De Heidestappers zit in Bezoekerscentrum De Ven. Je bent welkom van woensdag tot zondag, van 10 tot 17 uur. In juli en augustus zijn we elke dag open.</p>')])]),
@@ -618,12 +724,12 @@ $legal = [
 ];
 foreach ($legal as $section => [$title, $img, $lead, $legalRows]) {
     $e = $single($section);
-    if ($e && ($e->title !== $title || $REFRESH)) $save($e, ['headerImage' => [$A[$img]], 'intro' => $intro($lead), 'contentBuilder' => $rows($legalRows)], ['title' => $title]);
+    if ($e && ($e->title !== $tr($title) || $noRows($e) || $REFRESH)) $save($e, ['headerImage' => [$A[$img]], 'intro' => $intro($lead), 'contentBuilder' => $rows($legalRows)], ['title' => $title]);
 }
 
 // --- 404 and search results --------------------------------------------------
 $notFound = $single('pageNotFound');
-if ($notFound && ($notFound->title !== 'Pagina niet gevonden' || $REFRESH)) $save($notFound, [
+if ($notFound && ($notFound->title !== $tr('Pagina niet gevonden') || $noRows($notFound) || $REFRESH)) $save($notFound, [
     'headerImage' => [$A['mistig-bos.jpg']],
     'intro' => $intro('Oei, hier loopt het pad dood. De pagina die je zoekt bestaat niet (meer), of het adres is verkeerd getypt.'),
     'contentBuilder' => $rows([$row('full', [$text('Terug op weg', '<p>Misschien vind je hier wat je zocht:</p>', [
@@ -631,7 +737,7 @@ if ($notFound && ($notFound->title !== 'Pagina niet gevonden' || $REFRESH)) $sav
     ])])]),
 ], ['title' => 'Pagina niet gevonden']);
 $search = $single('searchResults');
-if ($search && ($search->title !== 'Zoekresultaten' || $REFRESH)) $save($search, [
+if ($search && ($search->title !== $tr('Zoekresultaten') || $noRows($search) || $REFRESH)) $save($search, [
     'contentBuilder' => $rows([$row('full', [$text('Niets gevonden?', '<p>Probeer een ander of korter zoekwoord, zoals "heide" of "kinderen". Of kijk meteen bij onze wandelroutes en in de agenda.</p>', [
         [$P['wandelroutes'], 'Bekijk de wandelroutes', 'btn btn--primary'], [$agenda, 'Bekijk de agenda', 'btn btn--ghost'],
     ])])]),
@@ -647,7 +753,9 @@ foreach ([
     if ($e && ($noHeader($e) || $REFRESH)) $save($e, ['headerImage' => [$A[$img]], 'intro' => $intro($lead)]);
 }
 $bedankt = Entry::find()->section('pages')->slug('bedankt')->siteId(NL)->status(null)->one(); // redirect of the contact form
+if ($bedankt && $EN) $bedankt = Entry::find()->id($bedankt->id)->siteId(3)->status(null)->one();
 if ($noHeader($bedankt)) $save($bedankt, ['headerImage' => [$A['bosweg-wandelaar.jpg']]]);
+if ($EN && $bedankt && $bedankt->title !== $tr('Bedankt')) $save($bedankt, ['intro' => "<p>Thanks for your message! We'll get back to you as soon as we can.</p>"], ['title' => $tr('Bedankt'), 'slug' => $enSlug('bedankt', $tr('Bedankt'))], true); // (the base install's intro is Dutch on every site)
 
 // --- Every page a header image ------------------------------------------------
 foreach ([
@@ -662,7 +770,25 @@ $log('✓ Pages: ' . implode(', ', array_map(fn($k) => $P[$k]?->title . ($GLOBAL
 
 // Oude zomerwandeling: in the trash (video 6.4)
 $trashed = Entry::find()->section('pages')->slug('oude-zomerwandeling')->siteId(NL)->status(null)->trashed(true)->one();
-if (!$trashed) {
+if ($EN && $trashed && !$COLLECT) {
+    // English title in the trash: restore, set the EN title, trash it again
+    $t = Entry::find()->id($trashed->id)->siteId(3)->status(null)->trashed(true)->one();
+    if ($t && $t->title !== $tr('Oude zomerwandeling')) {
+        $elements->restoreElement($trashed);
+        $t = Entry::find()->id($trashed->id)->siteId(3)->status(null)->one();
+        $t->title = $tr('Oude zomerwandeling'); $t->slug = $enSlug('oude-zomerwandeling', $t->title); $t->setEnabledForSite(true);
+        $t->setFieldValue('intro', $tr($intro('Testpagina van een oude zomerwandeling.')));
+        $elements->saveElement($t);
+        $elements->deleteElement($t);
+        $log('✓ Old summer walk: English title, in the trash');
+    }
+} elseif ($COLLECT) { $tr('Oude zomerwandeling'); $tr($intro('Testpagina van een oude zomerwandeling.')); }
+if (!$trashed && $EN && !$COLLECT) {
+    // An English take restored it (video 6.4) and an English run doesn't recreate it: trash it again
+    $live = Entry::find()->section('pages')->slug('oude-zomerwandeling')->siteId(NL)->status(null)->one();
+    if ($live) { $elements->deleteElement($live); $log('✓ Old summer walk: back in the trash'); }
+}
+if (!$trashed && !$EN) {
     [$old] = $findOrCreate('pages', 'oude-zomerwandeling', 'Oude zomerwandeling', ['fields' => ['intro' => $intro('Testpagina van een oude zomerwandeling.')]]);
     if ($old) $elements->deleteElement($old);
     $log('✓ Oude zomerwandeling: in the trash');
@@ -670,6 +796,7 @@ if (!$trashed) {
 
 // --- --state=<video>: put an entry in the state a video starts from --------
 // States: 3.1, 3.4 (Kinderwandelingen text), 3.2/3.3/3.5/3.6/default (base text), 6.4 (three new Heideroute revisions)
+if ($COLLECT) { foreach (['3.1', '3.4', '3.6'] as $st) $save($P['kinderwandelingen'], ['contentBuilder' => $kinderRows($st)]); }
 if ($STATE) {
     switch ($STATE) {
         case '3.1': case '3.4': case '3.6':
@@ -776,12 +903,13 @@ $log('✓ Knowledge base: ' . count($KB) . ' tips');
 // ============================================================================
 
 $backup = is_file(BACKUP) ? json_decode(file_get_contents(BACKUP), true) : [];
-$ss = Entry::find()->section('siteSettings')->siteId(NL)->one();
-$seoRow = (new craft\db\Query())->from('{{%seofields_data}}')->where(['siteId' => NL])->one();
-if (!isset($backup['siteSettings'])) {
-    $backup['siteSettings'] = ['image' => $ss->image->ids(), 'address' => $ss->address, 'mail' => $ss->mail, 'phone' => $ss->phone,
+$ss = Entry::find()->section('siteSettings')->siteId(SITE)->one();
+$seoRow = (new craft\db\Query())->from('{{%seofields_data}}')->where(['siteId' => SITE])->one();
+$bk = $EN ? '_en' : '';
+if (!isset($backup['siteSettings' . $bk])) {
+    $backup['siteSettings' . $bk] = ['image' => $ss->image->ids(), 'address' => $ss->address, 'mail' => $ss->mail, 'phone' => $ss->phone,
         'socialLinks' => $ss->getFieldValue('socialLinks')?->getSerializedFieldValues()];
-    $backup['seoDefaultMeta'] = $seoRow['defaultMeta'] ?? null;
+    $backup['seoDefaultMeta' . $bk] = $seoRow['defaultMeta'] ?? null;
     file_put_contents(BACKUP, json_encode($backup, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
 }
 if ($ss->address !== "Boslaan 1\n3000 Leuven" || $REFRESH) {
@@ -790,14 +918,14 @@ if ($ss->address !== "Boslaan 1\n3000 Leuven" || $REFRESH) {
             'facebook' => ['type' => 'url', 'value' => 'https://www.facebook.com/'], 'twitter' => ['type' => 'url', 'value' => 'https://x.com/'],
             'youtube' => ['type' => 'url', 'value' => 'https://www.youtube.com/'], 'instagram' => null, 'linkedin' => null, 'bluesky' => null,
         ]]]);
-    $log('✓ Site settings (NL): Boslaan 1, 3000 Leuven; forest path fallback image; Instagram empty, Twitter filled');
+    $log('✓ Site settings (' . ($EN ? 'EN' : 'NL') . '): Boslaan 1, 3000 Leuven; forest path fallback image; Instagram empty, Twitter filled');
 }
 if ($seoRow) {
     $meta = json_decode($seoRow['defaultMeta'] ?? '{}', true) ?: [];
     $meta['defaultSiteTitle'] = 'De Heidestappers';
-    $meta['defaultMetaDescription'] = 'Bewegwijzerde wandelroutes en begeleide wandelingen door heide, bos en beekvalleien.';
+    $meta['defaultMetaDescription'] = $tr('Bewegwijzerde wandelroutes en begeleide wandelingen door heide, bos en beekvalleien.');
     $meta['defaultImage'] = [(string)$A['heidelandschap.jpg']];
-    Db::update('{{%seofields_data}}', ['defaultMeta' => json_encode($meta)], ['siteId' => NL]);
+    if (!$COLLECT) Db::update('{{%seofields_data}}', ['defaultMeta' => json_encode($meta)], ['siteId' => SITE]);
 }
 
 // ============================================================================
@@ -805,11 +933,12 @@ if ($seoRow) {
 // ============================================================================
 
 $navIds = (new craft\db\Query())->from('{{%navigate_navigations}}')->select(['id'])->indexBy('handle')->column();
-if (!isset($backup['navigate_nodes_nl'])) {
-    $backup['navigate_nodes_nl'] = (new craft\db\Query())->from('{{%navigate_nodes}}')->where(['siteId' => NL])->all();
+$nk = $EN ? 'navigate_nodes_en' : 'navigate_nodes_nl';
+if (!isset($backup[$nk])) {
+    $backup[$nk] = (new craft\db\Query())->from('{{%navigate_nodes}}')->where(['siteId' => SITE])->all();
     file_put_contents(BACKUP, json_encode($backup, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
 }
-$contactPage = Entry::find()->section('contact')->siteId(NL)->one();
+$contactPage = Entry::find()->section('contact')->siteId(SITE)->one();
 $menus = [
     'mainNav' => [['Wandelroutes', $P['wandelroutes']], ['Nieuws', $newsOverview], ['Agenda', $agenda], ['Over ons', $overOns]],
     'serviceNav' => [['Contact', $contactPage], ['Vacatures', $P['vacatures']]],
@@ -817,26 +946,26 @@ $menus = [
 $now = Db::prepareDateForDb(new DateTime());
 foreach ($menus as $handle => $items) {
     $navId = $navIds[$handle] ?? null;
-    if (!$navId) continue;
+    if (!$navId || $COLLECT) { foreach ($items as [$name]) $tr($name); continue; }
     $keep = [];
     foreach ($items as $i => [$name, $el]) {
         if (!$el) continue;
-        $id = (new craft\db\Query())->from('{{%navigate_nodes}}')->where(['siteId' => NL, 'navId' => $navId, 'elementId' => $el->id])->scalar();
-        $data = ['name' => $name, 'enabled' => 1, 'order' => $i, 'parent' => null, 'dateUpdated' => $now];
+        $id = (new craft\db\Query())->from('{{%navigate_nodes}}')->where(['siteId' => SITE, 'navId' => $navId, 'elementId' => $el->id])->scalar();
+        $data = ['name' => $tr($name), 'enabled' => 1, 'order' => $i, 'parent' => null, 'dateUpdated' => $now];
         if ($id) Db::update('{{%navigate_nodes}}', $data, ['id' => $id]);
-        else { Db::insert('{{%navigate_nodes}}', $data + ['siteId' => NL, 'navId' => $navId, 'elementId' => $el->id, 'elementType' => 'entry', 'type' => 'element', 'blank' => 0, 'dateCreated' => $now, 'uid' => StringHelper::UUID()]); $id = Craft::$app->getDb()->getLastInsertID(); }
+        else { Db::insert('{{%navigate_nodes}}', $data + ['siteId' => SITE, 'navId' => $navId, 'elementId' => $el->id, 'elementType' => 'entry', 'type' => 'element', 'blank' => 0, 'dateCreated' => $now, 'uid' => StringHelper::UUID()]); $id = Craft::$app->getDb()->getLastInsertID(); }
         $keep[] = $id;
     }
-    Db::update('{{%navigate_nodes}}', ['enabled' => 0, 'order' => 50], ['and', ['siteId' => NL, 'navId' => $navId], ['not in', 'id', $keep]]);
+    Db::update('{{%navigate_nodes}}', ['enabled' => 0, 'order' => 50], ['and', ['siteId' => SITE, 'navId' => $navId], ['not in', 'id', $keep]]);
 }
 Craft::$app->getCache()->flush();
-$log('✓ Menus (NL): main = Wandelroutes, Nieuws, Agenda, Over ons; service = Contact, Vacatures');
+$log('✓ Menus (' . ($EN ? 'EN' : 'NL') . '): ' . implode(', ', array_map(fn($i) => $tr($i[0]), array_merge(...array_values($menus)))));
 
 // ============================================================================
 // Users: one content manager for the users videos, inactive, no password (the recorder makes its own logins)
 // ============================================================================
 
-if (!User::find()->email('lien@example.com')->status(null)->exists()) {
+if (!$EN && !User::find()->email('lien@example.com')->status(null)->exists()) {
     $u = new User(['username' => 'lien@example.com', 'email' => 'lien@example.com', 'fullName' => 'Lien Voorbeeld']);
     $u->active = false; $u->pending = false;
     if ($elements->saveElement($u, false)) {
@@ -855,6 +984,7 @@ if ($contactForm) {
     foreach (verbb\formie\elements\Submission::find()->formId($formId)->status(null)->isIncomplete(null)->isSpam(null)->all() as $s) {
         if (str_ends_with((string)$s->getFieldValue('emailAddress'), '@example.com')) $existing++;
     }
+    if ($COLLECT) $existing = 0;
     if ($existing < 10) {
         $people = [['An', 'Peeters'], ['Bram', 'Wouters'], ['Charlotte', 'Maes'], ['Dirk', 'Janssens'], ['Elke', 'Claes'], ['Frank', 'Goossens'],
             ['Greet', 'Mertens'], ['Hans', 'Jacobs'], ['Inge', 'Willems'], ['Win', 'Groot']];
@@ -866,13 +996,13 @@ if ($contactForm) {
             [$first, $last] = $people[$i];
             $s = new verbb\formie\elements\Submission();
             $s->setForm($contactForm);
-            $s->siteId = NL;
+            $s->siteId = SITE;
             $s->setFieldValues([
                 'yourName' => ($nameField->useMultipleFields ?? false) ? ['firstName' => $first, 'lastName' => $last] : "$first $last",
                 'emailAddress' => strtolower($first) . '@example.com',
-                'message' => $msgs[$i],
-                'privacy' => true,
-            ]);
+                'message' => $tr($msgs[$i]),
+            ] + ($contactForm->getFieldByHandle('privacy') ? ['privacy' => true] : []));
+            if ($COLLECT) continue;
             if ($i === 9) { $s->isSpam = true; $s->spamReason = 'Demo: marked as spam'; }
             $s->dateCreated = new DateTime('-' . (10 - $i) * 3 . ' days');
             if (!$elements->saveElement($s, false)) $fail('Submission: ' . json_encode($s->getErrors()));
@@ -886,16 +1016,17 @@ if ($contactForm) {
 // SEO Fields 404s (video 13.1)
 // ============================================================================
 
-$base = rtrim(Craft::$app->getSites()->getSiteById(NL)->getBaseUrl(), '/');
-$root = preg_replace('#/nl$#', '', $base);
+$base = rtrim(Craft::$app->getSites()->getSiteById(SITE)->getBaseUrl(), '/');
+$root = preg_replace('#/(nl|en)$#', '', $base);
 foreach ([['/wandelkalender-2024', 148, '-1 day'], ['/wp-login.php', 23, '-3 days']] as [$path, $hits, $last]) {
-    if (!(new craft\db\Query())->from('{{%seofields_404}}')->where(['urlPath' => $path, 'siteId' => NL])->exists()) {
-        Db::insert('{{%seofields_404}}', ['siteId' => NL, 'fullUrl' => $root . $path, 'urlPath' => $path, 'handled' => 0, 'counter' => $hits,
+    $path = $path === '/wp-login.php' ? $path : $tr($path);
+    if (!$COLLECT && !(new craft\db\Query())->from('{{%seofields_404}}')->where(['urlPath' => $path, 'siteId' => SITE])->exists()) {
+        Db::insert('{{%seofields_404}}', ['siteId' => SITE, 'fullUrl' => $root . $path, 'urlPath' => $path, 'handled' => 0, 'counter' => $hits,
             'dateLastHit' => Db::prepareDateForDb(new DateTime($last)), 'dateCreated' => Db::prepareDateForDb(new DateTime('-60 days')),
             'dateUpdated' => Db::prepareDateForDb(new DateTime($last)), 'uid' => StringHelper::UUID()]);
     }
 }
-$log('✓ 404s: /wandelkalender-2024 (148 hits), /wp-login.php (23 hits)');
+$log('✓ 404s: ' . $tr('/wandelkalender-2024') . ' (148 hits), /wp-login.php (23 hits)');
 // Link Checker only calls an external 404 "broken" after a second failure at least an hour later (video 3.6): backdate the
 // first check of the demo dead link so the next check (link-checker/check-urls, run by run.sh) confirms it.
 Db::update('{{%linkchecker_urls}}', ['checkedAt' => Db::prepareDateForDb(new DateTime('-2 hours')), 'nextCheckAt' => Db::prepareDateForDb(new DateTime('-1 minute'))],
@@ -910,7 +1041,12 @@ $usedByRevisions = (new craft\db\Query())->select(['canonicalId'])->from('{{%ele
 $nested = (new craft\db\Query())->from('{{%elements}} e')->innerJoin('{{%entries}} en', '[[en.id]] = [[e.id]]')
     ->where(['not', ['e.dateDeleted' => null]])->andWhere(['en.sectionId' => null])
     ->andWhere(['e.revisionId' => null])->andWhere(['not in', 'e.id', $usedByRevisions])->select(['e.id'])->column();
-foreach (array_chunk($nested, 2000) as $ids) Db::delete('{{%elements}}', ['id' => $ids]);
-if ($nested) $log('✓ Trashed nested entries removed: ' . count($nested));
+if (!$COLLECT) foreach (array_chunk($nested, 2000) as $ids) Db::delete('{{%elements}}', ['id' => $ids]);
+if ($nested && !$COLLECT) $log('✓ Trashed nested entries removed: ' . count($nested));
+if ($COLLECT) {
+    ksort($MISSING);
+    file_put_contents('/var/www/html/storage/runtime/demo-missing.json', json_encode($MISSING, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+    $log('Missing from the dictionary: ' . count($MISSING) . ' (storage/runtime/demo-missing.json)');
+} elseif ($EN && $MISSING) $fail('Not translated (still Dutch on the EN site): ' . count($MISSING) . ', run with --collect');
 $log('Done.');
 null;
