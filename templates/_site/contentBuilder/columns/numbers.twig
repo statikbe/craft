@@ -8,7 +8,7 @@
 {% set items = (cell.numbers ?? null) is not null ? cell.numbers.eagerly().all() : [] %}
 {% set title = cell.blockTitle ?? '' %}
 {% set intro = cell.text ?? '' %}
-{% set ctas = (cell.ctas ?? null) is not null ? cell.ctas.all() : [] %}
+{% set ctas = (cell.ctas ?? null) is not null ? cell.ctas.eagerly().all() : [] %}
 {% set headingTag = headingTag ?? 'h2' %}
 {# "Show title" off: the title only for screen readers #}
 {% set hideTitle = not craft.headingsChecker.showsTitle(cell) %}

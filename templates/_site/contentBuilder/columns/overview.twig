@@ -12,7 +12,7 @@
     Card layout and Highlight are hidden there by their Column width condition. The overview itself: components/partials/overview.twig (also used for related news on every news item).
 #}
 {% set option = cell.overviewOptions.value ?? 'entries' %}
-{% set sources = craft.app.config.getConfigFromFile('overview-sources') %}
+{% set sources = craft.statik.overviewSources %}
 {% set source = sources[option] ?? sources.entries %}
 
 {# chosen: Craft reports a field that isn't in the layout as defined but null #}

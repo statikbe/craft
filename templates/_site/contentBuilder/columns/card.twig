@@ -20,7 +20,7 @@
         {# A card at 1/2 of the page has room enough: a smaller icon from lg #}
         {% include '_site/components/cards/default.twig' with {
             cardEntry: null,
-            cardImage: info.image.one(),
+            cardImage: info.image.eagerly().one(),
             cardImageIsIcon: info.imageIsIcon,
             cardIconThirdOnLg: column.width > 0.49 and column.width < 0.51,
             cardTitle: info.blockTitle,

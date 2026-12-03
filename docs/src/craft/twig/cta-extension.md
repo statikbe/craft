@@ -42,6 +42,7 @@ Links without a URL are skipped.
 | `divWrapper`   | `bool`   | `false`                   | Wrap each link in a `<div>`                     |
 | `divClass`     | `string` | `'inline-block mt-4 mr-4'` | CSS classes for the wrapper `<div>`             |
 | `showContrast` | `bool`   | `false`                   | Add the `inverse` class, for a dark background |
+| `target`       | `string` | `''`                      | Force the target of every link, e.g. `'_blank'` (adds `rel="noopener noreferrer"`). Without it the Link field's own setting is used |
 
 ### Returns
 
@@ -71,6 +72,12 @@ The HTML of all links. It is marked as safe, so `|raw` isn't needed.
 
 ```twig
 {{ render_ctas(block.ctas, { showContrast: true }) }}
+```
+
+### Force a new window
+
+```twig
+{{ render_ctas(block.ctas, { target: '_blank' }) }}
 ```
 
 ## Shared template

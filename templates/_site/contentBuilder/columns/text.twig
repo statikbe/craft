@@ -3,6 +3,6 @@
     title: cell.blockTitle,
     hideTitle: not craft.headingsChecker.showsTitle(cell),
     text: cell.text,
-    ctas: cell.ctas.all(),
+    ctas: cell.ctas.eagerly().all(),
     class: '@lg:w-3/4',
 } only %}

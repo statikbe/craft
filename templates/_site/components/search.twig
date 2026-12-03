@@ -5,7 +5,8 @@
 	{% set filledInValue = false %}
 {% endif %}
 
-{% set searchResultsEntry = craft.entries.section('searchResults').one() %}
+{# searchResults: the Search results single, a global variable (preloadSingles in config/general.php) #}
+{% set searchResultsEntry = searchResults ?? null %}
 {% if searchResultsEntry %}
 	<form action="{{ searchResultsEntry.getUrl() }}" class="md:rounded-full md:bg-light" {% if not showInline %}id="searchForm"{% endif %}>
 		<div class="flex gap-2 items-center">

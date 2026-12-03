@@ -26,7 +26,7 @@ return [
     // source in config/overview-sources.php.
     'rowHeadings' => [
         'cellOverview' => function(Entry $cell): ?string {
-            $sources = Craft::$app->getConfig()->getConfigFromFile('overview-sources');
+            $sources = (new \modules\statik\variables\StatikVariable())->getOverviewSources();
             $option = $cell->getFieldLayout()?->getFieldByHandle('overviewOptions')
                 ? (string)($cell->getFieldValue('overviewOptions')?->value ?? '')
                 : '';

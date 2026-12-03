@@ -35,6 +35,7 @@ class CtaExtension extends AbstractExtension
      *      'class' => <string>(optional) Add extra classes to the individual links
      *      'divWrapper' => <bool>(default false) Should the links be individually wrapped in a div
      *      'divClass' => <string>(optional) the class of the div wrapping the links if divWrapper is true
+     *      'target' => <string>(optional) Force the link target on every link, e.g. '_blank' (adds rel="noopener noreferrer")
      *      'showContrast' => <bool>(default false) Add the "inverse" class, for links on a dark background
      * ]
      */

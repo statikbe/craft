@@ -99,7 +99,7 @@ return [
                 $settings = App::mailSettings();
                 $settings->transportType = \craftcms\postmark\Adapter::class;
                 $settings->transportSettings = [
-                    'token' => getenv("POSTMARK_API_KEY"),
+                    'token' => App::env("POSTMARK_API_KEY"),
                 ];
                 return Craft::createObject(App::mailerConfig($settings));
             },
@@ -122,7 +122,7 @@ return [
                 $settings = App::mailSettings();
                 $settings->transportType = \craftcms\postmark\Adapter::class;
                 $settings->transportSettings = [
-                    'token' => getenv("POSTMARK_API_KEY"),
+                    'token' => App::env("POSTMARK_API_KEY"),
                 ];
                 return Craft::createObject(App::mailerConfig($settings));
             },

@@ -49,7 +49,7 @@
 
 {# The sources per "Overview options" value: Entries field, section and order for "Dynamically fill", card and "Related items"
    (config/overview-sources.php) #}
-{% set sources = craft.app.config.getConfigFromFile('overview-sources') %}
+{% set sources = craft.statik.overviewSources %}
 {% set source = sources[option] ?? sources.entries %}
 {% set cardTemplate = '_site/components/cards/' ~ source.card ~ '.twig' %}
 
