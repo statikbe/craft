@@ -73,6 +73,10 @@ Matrix fields have four view modes:
 - **Inline blocks** (`blocks`): the most used one. Clear for the editor and gives a quick view of all fields. Exception: a matrix inside a matrix where you only fill in one field (e.g. a date block).
 - **Index** (`index`): rarely to never used.
 
+### Entry type tabs
+
+The first tab of an entry type's field layout is called **Content**, and holds the fields the editor fills in for the content of the entry. Other tabs follow (`Overview`, `SEO`, `Mobile`, …). Deviate only when the entry type asks for it, e.g. a tab named after what it holds (`Contact` on the contact page); then say so in the entry type's description. Tab names follow the casing rules of §2.
+
 ### Content Block
 
 We used to group content with single matrixes (a Matrix field with max. 1 entry). That creates an entry type with revisions each time, which isn't needed. Group related fields with a **Content Block** field instead, e.g. the social media links (`socialLinks`).

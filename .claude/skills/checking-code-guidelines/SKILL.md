@@ -26,7 +26,7 @@ Do exactly what the user asked, nothing more: "check the spacing and casing for 
 | Naming structure | N1–N3 | §1 |
 | Spacing and casing | C1–C3 | §2 |
 | Language | L1–L2 | §3 |
-| Backend display | B1–B7 | §4 |
+| Backend display | B1–B8 | §4 |
 | Template folder structure (separate yes/no question) | S1–S6 | §5 |
 | Front-end translations (separate yes/no question) | T1–T5 | §6 |
 
@@ -39,7 +39,7 @@ Run only the rules of the chosen guideline parts. Fixes still have to follow eve
 | Naming structure | Fields, Entry types, Sections | Handle order (N1, N3) and name/label structure (N2) of that kind of element. Layout labels count as *Fields* |
 | Spacing and casing | Fields, Entry types, Sections, Templates & folders | Handle casing (C1) and name/label casing (C3) of that kind of element; *Templates & folders* = C2 |
 | Language | Fields, Entry types, Sections, Templates & folders | English handle, name, labels and instructions (L1) of that kind of element, plus its translations in `site.php` (L2; entry types have none) |
-| Backend display | Entries/Users fields, Entry cards, Matrix fields, Content Block | B1–B3, B4, B5–B6, B7 |
+| Backend display | Entries/Users fields, Entry cards, Matrix fields, Entry type tabs, Content Block | B1–B3, B4, B5–B6, B8, B7 |
 | Template folder structure | none: always all templates in the chosen part of the project, and the section templates | S1–S6 |
 | Front-end translations | none: always the whole scan | T1–T5 |
 
@@ -58,7 +58,7 @@ Specific elements ("the news section", one field, a template path) are no option
 | Source | What |
 | --- | --- |
 | `config/project/fields/*.yaml` | `name`, `handle`, `instructions`, `type`, `settings.viewMode`, `settings.maxEntries`, `settings.entryTypes` |
-| `config/project/entryTypes/*.yaml` | `name`, `handle`, field layout elements (`label`, `instructions`, `includeInCards`, `providesThumbs`, `fieldUid`), `cardThumbAlignment` |
+| `config/project/entryTypes/*.yaml` | `name`, `handle`, field layout tab names (in order) and elements (`label`, `instructions`, `includeInCards`, `providesThumbs`, `fieldUid`), `cardThumbAlignment` |
 | `config/project/sections/*.yaml` | `name`, `handle`, `siteSettings.*.template`, `uriFormat` |
 | `config/project/sites/*.yaml` | `language` → the languages that need translations (all except `en-*`). The translation folder is the general language without the region: `nl-BE` → `nl`, `fr-BE` → `fr` |
 | `translations/<language>/site.php` | Existing CP translations, in `translations/nl/`, `translations/fr/`, … (see *Translations* in step 6). |
@@ -101,7 +101,7 @@ Give every finding a rule ID, a severity and a concrete fix.
 
 ### B — Backend display
 
-B1–B6 are guidelines, not hard rules: the right view mode depends largely on the project and on the field, entry type and layout it is used in. These findings are **suggestions**, never errors. Look at the context first (where the field is placed, how many entries it holds, what the editor needs to see) and only report a finding when the guideline clearly fits better. Explain the trade-off, and accept it when the developer keeps the current setup.
+B1–B6 and B8 are guidelines, not hard rules: the right view mode depends largely on the project and on the field, entry type and layout it is used in. These findings are **suggestions**, never errors. Look at the context first (where the field is placed, how many entries it holds, what the editor needs to see) and only report a finding when the guideline clearly fits better. Explain the trade-off, and accept it when the developer keeps the current setup.
 
 The exception is **B7 (Content Block)**: a strict check, always an **error**, whatever the context.
 
@@ -113,6 +113,7 @@ The exception is **B7 (Content Block)**: a strict check, always an **error**, wh
 | B4 | Entry types whose cards show an image (`providesThumbs: true` on an asset field): `cardThumbAlignment: end`. | suggestion |
 | B5 | Matrix `viewMode: index` → `blocks` (or cards for nested matrixes). | suggestion |
 | B6 | Top-level matrix (on a section's entry type) uses `blocks`. `cards` / `cards-grid` are meant for nested matrixes (the field is in the layout of an entry type that is itself used by a Matrix). Nested matrix where each entry has one field (e.g. a date block) may use cards instead of blocks. | suggestion |
+| B8 | The first tab of an entry type's field layout is named `Content`. Report an entry type whose first tab has another name. Accept it when the name describes what the tab holds and the entry type's description says so (e.g. `Contact` on the contact page); otherwise suggest renaming it to `Content` (and moving the other fields to later tabs when needed). Entry types with no tabs or a single unnamed layout aren't findings. | suggestion |
 | B7 | Matrix with `maxEntries: 1` (single matrix) → should become a Content Block (`craft\fields\ContentBlock`, like `socialLinks`). **Report and describe the conversion only, never convert it**: it needs a content migration. Always ask per finding whether the field might need **more than one entry in the future** (e.g. an event with one date now, several dates later): then a Content Block is impractical, and the fix is to keep the Matrix and raise or empty `maxEntries` when that's already needed, or to leave it as it is. | error |
 
 ### S — Template folder structure
