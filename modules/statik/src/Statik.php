@@ -16,10 +16,13 @@ use craft\events\SetAssetFilenameEvent;
 use craft\events\TemplateEvent;
 use craft\fields\Matrix;
 use craft\helpers\Assets;
+use craft\helpers\Cp as CpHelper;
 use craft\helpers\Queue;
+use craft\helpers\UrlHelper;
 use craft\i18n\PhpMessageSource;
 use craft\models\EntryType;
 use craft\queue\jobs\ResaveElements;
+use craft\services\ElementSources;
 use craft\web\Application;
 use craft\web\Response;
 use craft\web\twig\variables\Cp;
@@ -149,6 +152,10 @@ class Statik extends Module
                 }
             }
         );
+
+        Event::on(Application::class, Application::EVENT_BEFORE_REQUEST, function() {
+            $this->openOnlySingle();
+        });
 
         // Add in our console commands
         if (Craft::$app instanceof ConsoleApplication) {
@@ -313,6 +320,55 @@ class Statik extends Module
         ]);
 
         $this->setHttpHeaders();
+    }
+
+    /**
+     * An entries page in the CP menu (content/<page>) with only one single in it opens that single instead of a list with one
+     * entry, e.g. Site settings. The page stays in the URL, so its menu item stays selected.
+     */
+    private function openOnlySingle(): void
+    {
+        $request = Craft::$app->getRequest();
+        if (!$request->getIsCpRequest() || $request->getIsActionRequest() || !$request->getIsGet()) {
+            return;
+        }
+        if (!preg_match('#^content/([^/]+)$#', $request->getPathInfo(), $matches)) {
+            return;
+        }
+
+        // Only the sources the user can see. Disabled ones are filtered here and not by getSources(): without them it ignores the
+        // page when the very first source is disabled. The single:<uid> keys come from the Expanded Singles plugin
+        $sources = array_filter(
+            Craft::$app->getElementSources()->getSources(Entry::class, withDisabled: true, page: $matches[1]),
+            fn(array $source): bool => $source['type'] !== ElementSources::TYPE_HEADING && !($source['disabled'] ?? false),
+        );
+        $key = count($sources) === 1 ? (string)reset($sources)['key'] : '';
+        if (!str_starts_with($key, 'single:')) {
+            return;
+        }
+
+        $section = Craft::$app->getEntries()->getSectionByUid(substr($key, strlen('single:')));
+        $site = CpHelper::requestedSite();
+        if (!$section || !$site) {
+            return;
+        }
+
+        // In the requested site, or else in another site the user can edit: for any other site Craft redirects to the single's own
+        // URL, under Entries
+        $entry = Entry::find()
+            ->sectionId($section->id)
+            ->siteId(Craft::$app->getSites()->getEditableSiteIds())
+            ->preferSites([$site->id])
+            ->unique()
+            ->status(null)
+            ->one();
+        if (!$entry) {
+            return;
+        }
+
+        $url = UrlHelper::cpUrl("content/{$matches[1]}/singles/{$entry->id}", ['site' => $entry->getSite()->handle]);
+        Craft::$app->getResponse()->redirect($url)->send();
+        exit;
     }
 
     /**

@@ -58,6 +58,8 @@ its subdomains are HTTPS only.
 
 - **Nav items**: when `allowAdminChanges` is on (in dev), the control panel nav gets Fields, Entry types and Sections, the
   settings pages you open most while building.
+- **Entries pages with one single**: an entries page (`content/<page>`) whose only visible source is a single opens that single
+  instead of a list with one entry, e.g. Site settings. It needs the Expanded Singles plugin.
 - **Stylesheet**: `StatikAsset` adds `assetbundles/Statik/dist/css/Statik.css` to every control panel page (the green
   Save buttons).
 - **Template root**: templates in `modules/statik/src/templates` (when that folder exists) can be rendered in the control panel

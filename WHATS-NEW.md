@@ -45,6 +45,7 @@ Requires Craft 5.12 and PHP 8.4.
 25. [Translations in git](#25-translations-in-git)
 26. [Removed and replaced](#26-removed-and-replaced)
 27. [Plugins](#27-plugins)
+28. [Control panel](#28-control-panel)
 
 ---
 
@@ -937,3 +938,8 @@ editors change in the control panel is stored in the database by the Translate p
 - **Removed:** `verbb/hyper`, `miranj/craft-obfuscator`, `verbb/tablemaker`, `hybridinteractive/craft-position-fieldtype`,
   `hybridinteractive/craft-width-fieldtype`.
 - Craft 5.12 (custom icons), Formie 4 (see [Forms](#11-forms)), CKEditor 5.9, Translate 5.3, Trinity 1.5 (row and column conditions in one query per page; layout icons as its own icon set, `trinity:<layout>`; the row summary in the title bar), Headings Checker 1.3, Link Checker 1.4; Config Values 5.4 accepts CSS variables as colours.
+
+### 28. Control panel
+
+- **An entries page with one single opens it.** A page in the main menu whose only source is a single (Site settings) opens that
+  single straight away instead of a list with one entry. Add a second source to the page and the list is back.

@@ -61,6 +61,7 @@ Registered in `config/app.php`, bootstrapped on every request. Source: `modules/
 - **Maintenance mode**: Locks the CP, only allows login/logout paths
 - **HTTP security headers**: Sets `X-Frame-Options`, `X-Content-Type-Options` (HSTS commented out)
 - **CP navigation**: Adds Fields, Entry Types, Sections shortcuts when admin changes allowed
+- **Entries pages with one single**: a CP entries page (`content/<page>`) whose only visible source is a single opens that single instead of the index, e.g. Site settings (`openOnlySingle()`; needs the `single:` sources of Expanded Singles)
 - **Asset filename normalization**: Forces lowercase extensions
 - **After an entry save**: clears the cached site settings (`layout-siteSettings-<site id>`), and when an overview single's slug changes (`OVERVIEW_ITEM_SECTIONS`: news, calendar, knowledge base) resaves its items so their URIs follow
 - **Content rows**: the **Page section** field condition rule (`conditions/PageSectionConditionRule`, e.g. related news only on news items) and the showcase's page width listeners (`Statik.php`); the rules, validation, conditions and control panel layer are in the Trinity plugin, see `./content-row.md`
