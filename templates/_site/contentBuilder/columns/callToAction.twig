@@ -5,7 +5,7 @@
 #}
 {% set showContrast = showContrast ?? not contrast %}
 {% set image = cell.image.eagerly().one() %}
-{% set ctas = cell.ctas.all() %}
+{% set ctas = cell.ctas.eagerly().all() %}
 {# "Show title" off: the title only for screen readers; without text the CTA is just its buttons #}
 {% set hideTitle = not craft.headingsChecker.showsTitle(cell) %}
 

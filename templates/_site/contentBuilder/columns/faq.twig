@@ -10,7 +10,7 @@
         class: 'mb-6',
     } only %}
 {% endif %}
-{% set faqs = cell.faqBlock.all() %}
+{% set faqs = cell.faqBlock.eagerly().all() %}
 {% if faqs|length %}
     <div data-accordion-group>
         {% for faq in faqs %}

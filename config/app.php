@@ -88,6 +88,7 @@ return [
                 // Use a separate redis database, since yii\redis\Cache::flush()
                 // runs FLUSHDB and would otherwise log everyone out on clear-caches
                 $config['redis'] = [
+                    'class' => \yii\redis\Connection::class,
                     'hostname' => App::env('REDIS_HOSTNAME'),
                     'port' => App::env('REDIS_PORT'),
                     'password' => App::env('REDIS_PASSWORD'),
@@ -99,7 +100,7 @@ return [
                 $settings = App::mailSettings();
                 $settings->transportType = \craftcms\postmark\Adapter::class;
                 $settings->transportSettings = [
-                    'token' => getenv("POSTMARK_API_KEY"),
+                    'token' => App::env("POSTMARK_API_KEY"),
                 ];
                 return Craft::createObject(App::mailerConfig($settings));
             },
@@ -122,7 +123,7 @@ return [
                 $settings = App::mailSettings();
                 $settings->transportType = \craftcms\postmark\Adapter::class;
                 $settings->transportSettings = [
-                    'token' => getenv("POSTMARK_API_KEY"),
+                    'token' => App::env("POSTMARK_API_KEY"),
                 ];
                 return Craft::createObject(App::mailerConfig($settings));
             },

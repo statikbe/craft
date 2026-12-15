@@ -2,10 +2,12 @@
 
 namespace modules\statik\helpers;
 
+use Craft;
 use craft\elements\db\EntryQuery;
 use craft\elements\Entry;
 use craft\helpers\Db;
 use DateTime;
+use DateTimeZone;
 use yii\db\Expression;
 
 /**
@@ -41,7 +43,7 @@ class Calendar
 
         return $query
             ->andWhere(new Expression('COALESCE(' . ($end ?? 'NULL') . ", $start) >= :calendarNow", [
-                ':calendarNow' => Db::prepareDateForDb(new DateTime('today')),
+                ':calendarNow' => Db::prepareDateForDb(self::today()),
             ]))
             ->orderBy([new Expression("$start ASC")]);
     }
@@ -87,6 +89,17 @@ class Calendar
     }
 
     /**
+     * The start of today as the date fields hold it: they store a date without time as that date at midnight UTC, so today's
+     * date in the site's time zone (not the server's) is taken at midnight UTC, whatever the time zone is.
+     */
+    private static function today(): DateTime
+    {
+        $local = new DateTime('now', new DateTimeZone(Craft::$app->getTimeZone()));
+
+        return new DateTime($local->format('Y-m-d') . ' 00:00:00', new DateTimeZone('UTC'));
+    }
+
+    /**
      * @return int[]
      */
     private static function eventIds(?EntryQuery $events): array
@@ -101,7 +114,7 @@ class Calendar
      */
     private static function dateSql(): array
     {
-        $layout = \Craft::$app->getEntries()->getEntryTypeByHandle(self::DATE_TYPE)?->getFieldLayout();
+        $layout = Craft::$app->getEntries()->getEntryTypeByHandle(self::DATE_TYPE)?->getFieldLayout();
 
         return [
             $layout?->getFieldByHandle('startDate')?->getValueSql(),

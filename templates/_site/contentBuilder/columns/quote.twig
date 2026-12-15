@@ -3,7 +3,7 @@
     position" (shown when there is an author image): left (default) or right of the quote, 100px on small screens (above the
     quote) and 200px from @sm; or "Next to the name": a small round photo (48px) beside the name and role, without the large one.
 #}
-{% set cta = cell.cta.all() %}
+{% set cta = cell.cta.eagerly().all() %}
 {% set authorImage = cell.authorImage.eagerly().one() %}
 {# No image: no position; an image without a choice (older quotes): left #}
 {% set imagePosition = authorImage ? ((cell.authorImagePosition.value ?? '') ?: 'left') : null %}

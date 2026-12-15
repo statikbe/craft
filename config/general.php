@@ -7,10 +7,14 @@
  * list of the available settings in vendor/craftcms/cms/src/config/GeneralConfig.php.
  */
 
+use craft\helpers\App;
+
 $settings = [
     // Global settings
     '*' => [
         'enableGql' => false,
+        // Singles as global Twig variables by handle (searchResults, cookiePolicy, …): no query per template
+        'preloadSingles' => true,
         'defaultWeekStartDay' => 1,
         'defaultTokenDuration' => 'P10D',
         'defaultCpLocale' => 'nl-BE',
@@ -22,7 +26,7 @@ $settings = [
         'maxRevisions' => 10,
         'defaultCpLanguage' => 'nl',
         // CRAFT_SECURITY_KEY (.env.example, craft setup/security-key); SECURITY_KEY for older .env files
-        'securityKey' => getenv('CRAFT_SECURITY_KEY') ?: getenv('SECURITY_KEY'),
+        'securityKey' => App::env('CRAFT_SECURITY_KEY') ?: App::env('SECURITY_KEY'),
         'elevatedSessionDuration' => 360000,
         'verificationCodeDuration' => 'P3W',
         'transformGifs' => false,
@@ -46,18 +50,18 @@ $settings = [
         'allowAdminChanges' => (php_sapi_name() === 'cli'),
         'allowUpdates' => false,
         'aliases' => [
-            'baseUrl' => getenv('BASE_URL'),
+            'baseUrl' => App::env('BASE_URL'),
         ],
     ],
     // Staging environment settings
     'staging' => [
-        'testToEmailAddress' => getenv("DEBUG_EMAIL"),
+        'testToEmailAddress' => App::env("DEBUG_EMAIL"),
         'enableTemplateCaching' => true,
         'backupOnUpdate' => false,
         'allowAdminChanges' => (php_sapi_name() === 'cli'),
         'allowUpdates' => false,
         'aliases' => [
-            'baseUrl' => getenv('BASE_URL'),
+            'baseUrl' => App::env('BASE_URL'),
         ],
     ],
 
@@ -67,12 +71,12 @@ $settings = [
         'backupOnUpdate' => false,
         'devMode' => true,
         'aliases' => [
-            'baseUrl' => getenv('BASE_URL'),
+            'baseUrl' => App::env('BASE_URL'),
         ],
     ],
 ];
 
-if (getenv('PUBLIC_ACCOUNT_FLOW')) {
+if (App::env('PUBLIC_ACCOUNT_FLOW')) {
     $settings['*']['loginPath'] = [
         'nl' => '/aanmelden',
         'fr' => '/inscrivez-vous',

@@ -66,7 +66,7 @@
     {# Related events: the same overview as the Overview column (calendar source in config/overview-sources.php: only events that
        haven't ended, soonest first). Chosen events first; the fill takes the same category (the first relation), then the
        soonest upcoming. #}
-    {% set calendarSource = craft.app.config.getConfigFromFile('overview-sources').calendar ?? {} %}
+    {% set calendarSource = craft.statik.overviewSources.calendar ?? {} %}
     <div class="section section--default">
         {# @container: the overview's cards per row follow its width (container queries), as in a content row column #}
         <div class="container @container">

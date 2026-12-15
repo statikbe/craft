@@ -230,20 +230,29 @@ class Statik extends Module
         Event::on(Entry::class, Entry::EVENT_AFTER_SAVE, function(Event $event) {
             /** @var Entry $entry */
             $entry = $event->sender;
-            if ($entry->getSection() !== null) {
-                if ($entry->getSection()->handle === 'siteSettings') {
-                    Craft::$app->getCache()->delete('layout-siteSettings-' . $entry->siteId);
-                }
 
-                // An overview's slug changed: its items' URIs (overview slug/item slug) follow, in that site
-                $itemSection = self::OVERVIEW_ITEM_SECTIONS[$entry->getSection()->handle] ?? null;
-                if ($itemSection && !$entry->getIsDraft() && !$entry->getIsRevision() && $entry->isAttributeDirty('slug')) {
-                    Queue::push(new ResaveElements([
-                        'description' => "Updating the URLs of the {$itemSection} items",
-                        'elementType' => Entry::class,
-                        'criteria' => ['section' => $itemSection, 'siteId' => $entry->siteId, 'status' => null],
-                    ]));
-                }
+            // Only the entries of a section: not the entries nested in a field (Matrix, content blocks), nor drafts and revisions
+            if ($entry->fieldId !== null || $entry->getIsDraft() || $entry->getIsRevision()) {
+                return;
+            }
+
+            $section = $entry->getSection();
+            if ($section === null) {
+                return;
+            }
+
+            if ($section->handle === 'siteSettings') {
+                Craft::$app->getCache()->delete('layout-siteSettings-' . $entry->siteId);
+            }
+
+            // An overview's slug changed: its items' URIs (overview slug/item slug) follow, in that site
+            $itemSection = self::OVERVIEW_ITEM_SECTIONS[$section->handle] ?? null;
+            if ($itemSection && $entry->isAttributeDirty('slug')) {
+                Queue::push(new ResaveElements([
+                    'description' => "Updating the URLs of the {$itemSection} items",
+                    'elementType' => Entry::class,
+                    'criteria' => ['section' => $itemSection, 'siteId' => $entry->siteId, 'status' => null],
+                ]));
             }
         });
 

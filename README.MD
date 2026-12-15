@@ -55,17 +55,21 @@ Welcome to Craft CMS!
 Are you ready to begin the setup? (yes|no) [yes]
 ```
 
-➡️ The next questions will be asked:
+➡️ The next questions will be asked. Use the Ddev database credentials, not the defaults suggested by Craft:
 
-- Which database driver are you using? (mysql or pgsql)
-- Database server name or IP address [127.0.0.1]
-- Database port [3306]
-- Database username [root]
+- Which database driver are you using? (mysql or pgsql): `mysql`
+- Database server name or IP address: `db`
+- Database port: `3306`
+- Database username: `db`
 - Database password
-- Database name
-- Database table prefix
+- Database name: `db`
+- Database table prefix: leave empty
 
-➡️ Using the above defaults suggested by craft, will allow you to connect to your Ddev database and the installation will continue.
+> The wizard runs inside the Ddev web container, so the host is `db` (the database container), not `127.0.0.1`. Craft's suggested defaults (`127.0.0.1` and `root`) give `Connection refused` and the wizard keeps asking the same questions.
+
+➡️ With these values you connect to your Ddev database and the installation will continue.
+
+**Reusing a project name?** If you created a Ddev project with the same name before, remove it first (`ddev delete <name> --omit-snapshot`). Otherwise Mutagen can fail with `halted-on-root-deletion`.
 
 - Install Craft now? [yes]
 - Email
@@ -116,6 +120,8 @@ If you continue the next sections will be removed: _confirmAccount, editPassword
   - Add a remote?
 - Do you want to initialize [git-flow](https://nvie.com/posts/a-successful-git-branching-model/)? (yes|no), only asked when git-flow is installed
 
+> **Before finishing: activate Redis (if needed)** on the production server and fill in `REDIS_HOSTNAME`, `REDIS_PORT` and `REDIS_PASSWORD` in the production `.env`. `config/app.php` uses Redis for cache and sessions in production, so without it those variables are empty and the site won't work there.
+
 ➡️ The installation is ready!
 
 ---
@@ -129,11 +135,21 @@ We use Tailwind CSS 4 and Vite
 
 All frontend commands run from `frontend/` (there is no `package.json` at the root).
 
+**First install Clint**, Statik's frontend updater and testing tool (see the [Clint readme](clint/README.md)):
+
+```bash
+
+cd clint
+yarn install
+yarn build
+
+```
+
 Getting started
 
 ```bash
 
-cd frontend
+cd ../frontend
 [optional] nvm install
 yarn start
 

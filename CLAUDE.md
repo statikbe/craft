@@ -8,6 +8,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Some root files are templates for the generated projects, not config for this repo: `.gitignore.example` becomes the project's `.gitignore` on `create-project`, and `deploy.php` (Deployer), `hosts.yml` (placeholders `[PROJECT_CODE_HERE]`) and `bitbucket-pipelines.yml` (projects deploy from Bitbucket: `develop` → staging, `main` → production) are filled in per project.
 
+Other root docs and folders: `CHANGELOG.MD` (short summary per release; details in `WHATS-NEW.md`), `OPEN-QUESTIONS.md` (open questions for the team about docs vs. code, answered inline), `tooling/figma-theme/` (Figma variables → `theme.css`, used by the `exporting-figma-theme` skill) and `course/` (Dutch CP training videos and guides for clients; export-ignored like `docs/`).
+
 Project skills in `.claude/skills/` hold the detailed knowledge; load them instead of re-deriving it:
 - `understanding-project-architecture`: module, plugins, multi-site, content builder / content rows (Trinity), page header, calendar, team, partners
 - `working-with-ddev`, `working-with-github-cli`, `checking-code-guidelines`, `authoring-clint-updates`, `exporting-figma-theme`, `updating-contentbuilder-showcase`, `removing-contentbuilder-showcase`

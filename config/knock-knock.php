@@ -1,5 +1,7 @@
 <?php
 
+use craft\helpers\App;
+
 return [
     '*' => [
         'enabled' => false,
@@ -18,16 +20,16 @@ return [
     ],
     'production' => [
         'enabled' => true,
-        'password' => getenv('SITE_PASSWORD'),
+        'password' => App::env('SITE_PASSWORD'),
     ],
     'staging' => [
         'enabled' => true,
-        'password' => getenv('SITE_PASSWORD'),
+        'password' => App::env('SITE_PASSWORD'),
 
     ],
     'dev' => [
         'enabled' => false,
-        'password' => getenv('SITE_PASSWORD'),
+        'password' => App::env('SITE_PASSWORD'),
     ]
 ];
 

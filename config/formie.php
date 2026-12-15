@@ -20,6 +20,10 @@
  */
 
 return [
+    // Forms render inside {% cache %} (pages, content builder). With this on, Formie's JS fetches a fresh CSRF token and
+    // captcha/honeypot tokens when the form loads, so a cached form still submits.
+    'staticCacheRefreshOnLoad' => true,
+
     'themeConfig' => [
         'resetClasses' => true,
 

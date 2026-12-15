@@ -13,6 +13,10 @@
 {% endif %}
   {# Craft's attributes (href with the anchor, target, title, aria-label …), with the style classes added #}
   {% set attributes = link.attributes %}
+  {# options.target forces the target (e.g. '_blank' for an external link), with rel for safety #}
+  {% if options.target ?? null %}
+      {% set attributes = attributes|merge({ target: options.target, rel: options.target == '_blank' ? 'noopener noreferrer' : (attributes.rel ?? null) }) %}
+  {% endif %}
   {{ tag('a', attributes|merge({
       class: [attributes.class ?? null, classes]|filter|join(' '),
       text: link.label ?: link.url,

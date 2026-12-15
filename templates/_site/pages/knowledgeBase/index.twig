@@ -36,7 +36,7 @@
         bar above the results, cards in 3 columns; 'side': the filters in a column on the left, cards in 2 columns. The fields are
         the same in both (_filterSearch, _filterOptions), so the filter script works the same.
     #}
-    {% set filterLayout = (craft.app.config.getConfigFromFile('overview-sources').knowledgeBase.filterLayout ?? 'top') == 'side' ? 'side' : 'top' %}
+    {% set filterLayout = (craft.statik.overviewSources.knowledgeBase.filterLayout ?? 'top') == 'side' ? 'side' : 'top' %}
     {% set side = filterLayout == 'side' %}
     {% set categories = craft.entries.section('knowledgeBaseCategories').level(1).all() %}
 
