@@ -41,11 +41,12 @@
             {{ siteSettings.gtmBody|raw }}
         {% endif %}
 
-        {% if systemOffline is not defined %}
-            {% set systemOffline = false %}
+        {# Not named systemOffline: preloadSingles (config/general.php) fills that name with the single #}
+        {% if isSystemOffline is not defined %}
+            {% set isSystemOffline = false %}
         {% endif %}
 
-        {% if currentUser and entry is defined and entry.canSave(currentUser) and not systemOffline and not craft.app.request.isPreview() %}
+        {% if currentUser and entry is defined and entry.canSave(currentUser) and not isSystemOffline and not craft.app.request.isPreview() %}
             <a href="{{ entry.getCpEditUrl() }}" target="_blank" class="hidden md:inline-block transform translate-x-[calc(100%-40px)] fixed px-4 py-2 text-white bg-primary right-0 rounded-l-full shadow-lg top-10 z-[99] transition ease duration-400 hover:translate-x-0">
                 <span>{{ icon('pencil', {class: '-mt-1'}) }} </span>
                 <span class="ml-2">{{ 'layout.editThisPage'|t("website_name") }}</span>
