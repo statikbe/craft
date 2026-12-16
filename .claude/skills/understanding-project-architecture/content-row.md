@@ -1,6 +1,6 @@
 # Content Row — the Content Builder's Entry Type, with Columns
 
-The **Content row** (`gridRow`) is the only entry type the `contentBuilder` Matrix field offers: a row with a 1–3 column layout and one column type (a "cell") per column. The old full-width blocks are no longer offered (see `./content-builder-blocks.md`). It's built from native Craft fields only. The rules, validation, field conditions and the control panel layer come from the **Trinity** plugin (`statikbe/craft-trinity`); this project owns the entry types, templates and CSS.
+The **Content row** (`gridRow`) is the only entry type the `contentBuilder` Matrix field offers: a row with a 1–3 column layout and one column type (a "cell") per column. The old full-width blocks are no longer offered. It's built from native Craft fields only. The rules, validation, field conditions and the control panel layer come from the **Trinity** plugin (`statikbe/craft-trinity`); this project owns the entry types, templates and CSS.
 
 **Read the plugin README first:** `vendor/statikbe/craft-trinity/README.md` (content model contract, every setting, `craft.trinity.row()`, conditions, control panel, events). This file covers what is specific to this project.
 

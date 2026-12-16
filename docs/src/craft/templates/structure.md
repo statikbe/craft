@@ -8,7 +8,6 @@ templates/
 ├── 503.twig                 System offline (also the "System offline" single)
 ├── _knock-knock.twig        Password page of the Knock Knock plugin
 ├── _mail/                   Mail layout (_layout.twig) and template (_template.twig)
-├── api/                     Empty: for JSON or other API templates
 └── _site/
     ├── layout.twig          The page layout every page extends
     ├── pages/               The templates sections point to

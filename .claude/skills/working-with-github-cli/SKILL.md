@@ -7,11 +7,12 @@ description: Use this skill when working with GitHub using the gh CLI in this pr
 
 ## This Project's GitHub Setup
 
-- **Repo**: `statikbe/craft` (private, SSH: `git@github.com:statikbe/craft.git`)
+- **Repo**: `statikbe/craft` (public, SSH: `git@github.com:statikbe/craft.git`)
 - **Default branch**: `develop` (not `main`)
 - **PR target**: Always `develop` unless explicitly stated otherwise
 - **CI**: Runs on push to `develop` and on all PRs — ECS linting via reusable workflow from `statikbe/.github`
-- **Deploy**: SFTP — `develop` deploys to staging, `master` deploys to production
+- **Deploy** (this repo): SFTP — `develop` deploys to staging, `master` deploys to production
+- **Projects made from the base install** don't deploy this way: they live on Bitbucket and deploy with Deployer (`bitbucket-pipelines.yml` + `deploy.php`), `develop` → staging, `main` → production
 - **Branch naming**: `feature/description`, `KarelJanVanHaute/issue559`, or issue-number prefixed like `582-description`
 
 ## Critical Rules
