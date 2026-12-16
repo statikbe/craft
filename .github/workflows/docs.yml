@@ -1,10 +1,8 @@
-# Sample workflow for building and deploying a VitePress site to GitHub Pages
+# Builds the VitePress docs site (docs/) and deploys it to GitHub Pages
 #
 name: Deploy VitePress site to Pages
 
 on:
-  # Runs on pushes targeting the `main` branch. Change this to `master` if you're
-  # using the `master` branch as the default branch.
   push:
     branches:
       - master
@@ -40,21 +38,25 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm # or pnpm / yarn
+          node-version-file: frontend/.nvmrc
+          cache: yarn
+          cache-dependency-path: |
+            frontend/yarn.lock
+            docs/yarn.lock
       - name: Setup Pages
         uses: actions/configure-pages@v4
-      - name: Install dependencies in root
-        run: yarn install # or pnpm install / yarn install / bun install
+      - name: Install dependencies of the frontend (the examples are built from it)
+        working-directory: ./frontend
+        run: yarn install --frozen-lockfile
       - name: Install dependencies for docs
         working-directory: ./docs
-        run: yarn install # or pnpm install / yarn install / bun install
+        run: yarn install --frozen-lockfile
       - name: Build frontend into docs
         working-directory: ./docs
-        run: yarn build # or pnpm docs:build / yarn docs:build / bun run docs:build
+        run: yarn build
       - name: Build with VitePress
         working-directory: ./docs
-        run: yarn docs:build # or pnpm docs:build / yarn docs:build / bun run docs:build
+        run: yarn docs:build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

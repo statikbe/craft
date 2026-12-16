@@ -31,7 +31,7 @@ the form redirects to an entry.
   Tailwind scans `formie.php` (an `@source` in `frontend/css/site/main.css`), so any utility works there.
 - Classes that depend on the form, field or page are structured values, e.g.
   `['if' => ['context' => 'field.layout', 'equals' => 'horizontal'], 'then' => '…', 'else' => '…']` or
-  `['if' => 'field.hasErrors', 'then' => 'has-error']`. Formie 4 rejects Twig expressions (`{{ … }}`) in theme config.
+  `['if' => 'field.hasErrors', 'then' => 'has-error']`. Formie 4 rejects Twig expressions (<code v-pre>{{ … }}</code>) in theme config.
 - States that change in the browser are top-level state keys, toggled by Formie's JS: `pageHidden`, `rowHidden`,
   `conditionalHidden` (`hidden`), `fieldControlError` (`has-error`, styled in `form.css`), `tabLinkCurrent`,
   `tabLinkInactive` and `tabError`. Keys renamed in Formie 4: `alertError` / `alertSuccess` → `messageError` /
