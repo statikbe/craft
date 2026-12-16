@@ -43,7 +43,7 @@ column's position while the columns are stacked.
 | Form              | `cellForm`         | Form (Formie), see [Forms](./forms)                                                                    |
 | FAQ               | `cellFaq`          | Title (anchor), FAQ items                                                                              |
 | Embed             | `cellEmbed`        | Embed code                                                                                             |
-| Call to action    | `cellCallToAction` | Title (anchor), Text, Links, Image                                                                     |
+| Call to action    | `cellCallToAction` | Title (anchor), Text, Links, Image, Image position (*Left* or *Right*; only with an image)             |
 | Overview          | `cellOverview`     | See below                                                                                              |
 | Team              | `cellTeam`         | Title (anchor), Text, Columns (2, 3 or 4), Team members                                                |
 | Partners          | `cellPartners`     | Title (anchor), Text, Partners, type *Grid* or *Carousel*                                             |
@@ -84,7 +84,7 @@ The comments in `config/trinity.php` explain every setting.
 Fields that only apply in some cases are hidden with field layout conditions, so editors only see what works:
 
 - **Field values**: Card type, Image gallery type, Overview options and Overview type show or hide the fields that belong to
-  them; the quote's image position only shows with an author image.
+  them; the image position of a quote or call to action only shows with an image.
 - **Column width** (Trinity's *Column width* rule): Image gallery and Overview show other fields in a 1/2 column than in a wider one.
 - **Columns in the row** (Trinity's rule on the row): no Background color with a FAQ column.
 - **Page section** (our own rule, see [Condition rules](../module/condition-rules)): Related news only on news items.

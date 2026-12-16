@@ -141,7 +141,7 @@ The page-building system is a Matrix field, **`contentBuilder`** ("Content Build
 | Form | `cellForm` → `form.twig` | Form (Formie) | min 1/2 |
 | FAQ | `cellFaq` → `faq.twig` | Title (anchor), FAQ items | min 1/2 |
 | Embed | `cellEmbed` → `embed.twig` | Embed code | min 1/2 |
-| Call to action | `cellCallToAction` → `callToAction.twig` | Title (anchor), Text, Links, Image | full rows only |
+| Call to action | `cellCallToAction` → `callToAction.twig` | Title (anchor), Text, Links, Image, Image position (*Left* or *Right*; only with an image) | full rows only |
 | Overview | `cellOverview` → `overview.twig` | Overview options (*Entries*, *News*, *Calendar*, *Knowledge Base*, each with its Entries field), Dynamically fill, Related news (news items only), Overview type *Grid* or *Carousel*, Card layout and Highlight the first card (grid, not at 1/2), Link and Link position. Sources in `config/overview-sources.php`, rendering in `partials/overview.twig`: see `./content-row.md` | min 1/2 |
 | Team | `cellTeam` → `team.twig` | Title (anchor), Text, Columns (2, 3 or 4), Team members, see `./team.md` | full rows only |
 | Partners | `cellPartners` → `partners.twig` | Title (anchor), Text, Partners, type *Grid* or *Carousel*, see `./partners.md` | min 1/2 |

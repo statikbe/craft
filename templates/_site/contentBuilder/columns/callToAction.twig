@@ -1,10 +1,13 @@
 {#
     The Call to action as a cell. Only full rows (minWidthPerType 1 in config/trinity.php), so the image sizes are those of a
     full-width image. The row has the background colour: the CTA has the contrast colours on a row without one, like on the
-    default background.
+    default background. "Image position" (shown when there is an image): left (default) or right of the text from @md; on small
+    screens the image is always above the text.
 #}
 {% set showContrast = showContrast ?? not contrast %}
 {% set image = cell.image.eagerly().one() %}
+{# An image without a choice (older CTAs): left #}
+{% set imagePosition = (cell.imagePosition.value ?? '') ?: 'left' %}
 {% set ctas = cell.ctas.eagerly().all() %}
 {# "Show title" off: the title only for screen readers; without text the CTA is just its buttons #}
 {% set hideTitle = not craft.headingsChecker.showsTitle(cell) %}
@@ -13,7 +16,7 @@
     <div class="w-full mx-auto overflow-hidden rounded-cta {% if showContrast %}bg-cta-contrast-bg text-cta-contrast-text contrast{% else %}bg-cta-bg text-cta-text{% endif %}">
         <div class="{% if image %}grid grid-cols-1 @md:grid-cols-2{% endif %}">
             {% if image %}
-                <div class="w-full px-4 bg-center bg-cover aspect-video @md:aspect-auto" data-bg-image style="background-position: {% for focalPoint in image.getFocalPoint() %} {{ focalPoint * 100 }}% {% endfor %};">
+                <div class="w-full px-4 bg-center bg-cover aspect-video @md:aspect-auto {{ imagePosition == 'right' ? '@md:order-last' }}" data-bg-image style="background-position: {% for focalPoint in image.getFocalPoint() %} {{ focalPoint * 100 }}% {% endfor %};">
                     {{render_image(image, {
                         sizes: "(max-width: 479px) 95vw, (min-width: 480px) and (max-width: 659px) 448px, (min-width: 660px) and (max-width: 819px) 628px, (min-width: 820px) and (max-width: 979px) 378px, (min-width: 980px) and (max-width: 1199px) 458px, (min-width: 1200px) 568px",
                         srcsetSizes: ['600w', '1200w'],
