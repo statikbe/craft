@@ -676,7 +676,8 @@ wireframe or a design. Each component has a green **Rectangle** annotation listi
 *Rectangle Change* (orange) and *Custom component* (red) mark designs that need a change to the base install or a component
 of their own.
 
-`tooling/figma-theme/` turns a design's variables back into code:
+`tooling/figma-theme/` turns a design's variables back into code. The folder is only in the base install repo, not in new
+projects: run it from a clone of `statikbe/craft`.
 
 - **Theme export plugin** (`plugin/manifest.json`, import it in the Figma desktop app): reads the variables that have a
   CSS name (WEB code syntax) and merges them into the project's `theme.css`: drop the file on the plugin, check the list
@@ -688,8 +689,9 @@ of their own.
   `--write` to save, `--add-missing` for tokens theme.css doesn't have yet.
 
 ```bash
-node tooling/figma-theme/apply-theme.mjs frontend/figma-theme.json          # dry run
-node tooling/figma-theme/apply-theme.mjs frontend/figma-theme.json --write
+# from the project root
+node <craft clone>/tooling/figma-theme/apply-theme.mjs frontend/figma-theme.json          # dry run
+node <craft clone>/tooling/figma-theme/apply-theme.mjs frontend/figma-theme.json --write
 ```
 
 Both use the same rules (`merge-theme.mjs`). With Claude Code, the `exporting-figma-theme` skill does the export from a

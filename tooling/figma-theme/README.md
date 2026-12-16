@@ -11,6 +11,10 @@ No Claude and no extra step needed: the plugin merges Figma's values into your c
 file. It only replaces values: comments, font fallbacks and tokens Figma doesn't know stay as they are; a formula is
 overwritten when Figma has that variable.
 
+This folder is only in the base install repo (`statikbe/craft`), not in projects made from it. Clone the repo once, import
+the plugin from that clone, and run the script from the root of your project:
+`node <craft clone>/tooling/figma-theme/apply-theme.mjs …`.
+
 ## Install the plugin (once per computer)
 
 In the Figma desktop app: *Plugins → Development → Import plugin from manifest…* and pick

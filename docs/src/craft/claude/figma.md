@@ -32,7 +32,9 @@ design, so the developer sees at a glance what's standard and what isn't.
 ## From Figma to theme.css
 
 The variables of a design go into the code with the *Theme export (base install)* Figma plugin
-(`tooling/figma-theme/plugin`), without Claude or an extra step:
+(`tooling/figma-theme/plugin`), without Claude or an extra step. The `tooling/` folder is only in the
+[base install repo](https://github.com/statikbe/craft), not in projects made from it: clone the repo once to import the
+plugin in Figma.
 
 ```
 Figma file ──(Theme export plugin + the project's theme.css)──▶ new theme.css
@@ -45,8 +47,8 @@ Figma file ──(Theme export plugin + the project's theme.css)──▶ new th
    `css/site/base/fonts.css` in `main.css`.
 3. **Build and check**: `yarn --cwd frontend prod`, then look at a few pages.
 
-The plugin can also give the export as JSON for `node tooling/figma-theme/apply-theme.mjs` (a dry run from the command
-line). With Claude Code you can skip opening Figma: the `exporting-figma-theme` skill does the export from a Figma link
+The plugin can also give the export as JSON for `node <craft clone>/tooling/figma-theme/apply-theme.mjs`, run from the
+project root (a dry run from the command line). With Claude Code you can skip opening Figma: the `exporting-figma-theme` skill does the export from a Figma link
 (see [Project skills](./skills)). How variables map to tokens and what's skipped are in the
 [figma-theme README](https://github.com/statikbe/craft/blob/develop/tooling/figma-theme/README.md).
 

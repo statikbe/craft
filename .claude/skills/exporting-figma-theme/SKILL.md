@@ -12,6 +12,18 @@ The tooling lives in `tooling/figma-theme/` (read its `README.md` for the mappin
   changing it run `node tooling/figma-theme/build-ui.mjs` to copy it into `plugin/ui.html`.
 - `apply-theme.mjs`: applies a `statik-figma-theme/1` JSON file to `frontend/css/site/theme.css`. Dry run by default.
 
+**No `tooling/` folder?** Projects made from the base install don't get it (`export-ignore` in `.gitattributes`). Get it
+from GitHub into a temporary folder outside the project, and don't add it to the project:
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/statikbe/craft.git <temp>/craft-base
+git -C <temp>/craft-base sparse-checkout set tooling
+```
+
+Then read `<temp>/craft-base/tooling/figma-theme/` wherever this skill says `tooling/figma-theme/`, and keep running the
+commands from the project root: `apply-theme.mjs` looks for `theme.css` from there. Changes to the rules or the plugin
+belong in the base install repo, not in the project.
+
 The plugin can produce theme.css by itself (no Claude needed). This skill is for when the user gives a Figma link or a
 JSON file. When the user already downloaded a theme.css from the plugin and replaced the file: skip to step 4 and show
 `git diff frontend/css/site/theme.css`.
