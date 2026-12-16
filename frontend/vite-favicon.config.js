@@ -24,7 +24,7 @@ export default defineConfig(({ command, mode }) => {
                 favicons: {
                     appName: env.SYSTEM_NAME,
                     appDescription: env.SYSTEM_NAME,
-                    theme_color: '#c22a1b',
+                    theme_color: '#6ba0ef',
                 },
             }),
         ],

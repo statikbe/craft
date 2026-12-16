@@ -48,7 +48,6 @@ return [
     'components.frame.footer.followUs' => 'Follow us: ',
     'components.frame.footer.homepage' => 'Homepage',
     'components.frame.footer.love' => 'love',
-    'components.frame.footer.oneOf' => ', one of',
     'components.frame.header.homepage' => 'Homepage',
     'components.frame.header.mainNavLabel' => 'Main menu',
     'components.frame.header.menu' => 'Menu',

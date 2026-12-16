@@ -48,7 +48,6 @@ return [
     'components.frame.footer.followUs' => 'Suivez-nous : ',
     'components.frame.footer.homepage' => 'Page d\'accueil',
     'components.frame.footer.love' => 'amour',
-    'components.frame.footer.oneOf' => ', membre de',
     'components.frame.header.homepage' => 'Page d\'accueil',
     'components.frame.header.mainNavLabel' => 'Menu principal',
     'components.frame.header.menu' => 'Menu',

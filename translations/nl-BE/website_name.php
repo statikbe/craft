@@ -48,7 +48,6 @@ return [
     'components.frame.footer.followUs' => 'Volg ons: ',
     'components.frame.footer.homepage' => 'Startpagina',
     'components.frame.footer.love' => 'liefde',
-    'components.frame.footer.oneOf' => ', een van',
     'components.frame.header.homepage' => 'Startpagina',
     'components.frame.header.mainNavLabel' => 'Hoofdmenu',
     'components.frame.header.menu' => 'Menu',
