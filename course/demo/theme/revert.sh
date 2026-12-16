@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
-# Switch OFF the demo theme: back to the base install's own theme, logo and favicon.
+# Switch OFF the demo theme: build the base install's own theme and put its favicon back.
 set -euo pipefail
-REPO="$(cd "$(dirname "$0")/../../.." && pwd)"  # the base install root
 HERE="$(cd "$(dirname "$0")" && pwd)"
-cd "$REPO"
-git checkout -- $(cat "$HERE/files-tracked.txt")
-git clean -fdxq -- public/favicon/site   # build leftovers of the demo favicon (only build output lives there)
-while read -r f; do rm -f "$f"; done < "$HERE/files-new.txt"
-# .env is left alone: with FRONTEND_DEV=false the site keeps loading the built files (rebuilt below)
-(cd frontend && yarn prod >/dev/null) && echo "Theme OFF (files restored, rebuilt)."
-git status --short -- $(cat "$HERE/files-tracked.txt") frontend/fonts frontend/css/site/base/fonts.css
+REPO="$(cd "$HERE/../../.." && pwd)"
+FAVICON="$REPO/public/favicon/site"
+BACKUP="$HERE/.favicon-base"
+
+(cd "$REPO/frontend" && npx vite build --logLevel error)
+if [ -d "$BACKUP" ]; then rm -rf "$FAVICON"; mv "$BACKUP" "$FAVICON"; fi
+echo "Heidestappers theme OFF: the site uses the base install's theme."

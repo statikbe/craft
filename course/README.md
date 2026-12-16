@@ -16,6 +16,7 @@ The texts are in Dutch. This folder isn't exported to new projects (`.gitattribu
 | `videos/…/walkthrough.md` | The written guide for people who'd rather read: more detail, the why, FAQ from client questions, screenshot placeholders |
 | `videos/…/transcript.md` | The voice-over as text, generated from `script.md` (don't edit by hand) |
 | `videos/…/screenshots/` | Images used by the guide; placeholders name the file to capture |
+| `demo/` | The demo site the videos are recorded on, **De Heidestappers**: its content and its theme, with scripts to switch them on and off. Start with `demo/README.md` |
 | `tools/build-review.py` | Builds the review page (one view per video) from the files above |
 
 The numbers in the folder names are a provisional order.
