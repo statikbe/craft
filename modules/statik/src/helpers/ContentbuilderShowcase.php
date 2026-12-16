@@ -133,7 +133,7 @@ class ContentbuilderShowcase
         }
 
         // Matrix fields with a min and max number of entries → one value per item count (e.g. 2 or 3 columns)
-        if (self::isCountMatrix($field)) {
+        if ($field instanceof Matrix && self::isCountMatrix($field)) {
             return range((int)$field->minEntries, (int)$field->maxEntries);
         }
 

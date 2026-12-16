@@ -227,7 +227,7 @@ class Statik extends Module
 
         // Formie multi-select dropdowns use our autocomplete component (frontend/js/components-core/autocomplete.component.ts)
         Event::on(\verbb\formie\fields\Dropdown::class, \verbb\formie\fields\Dropdown::EVENT_MODIFY_SLOT_TAG, function(ModifyFieldSlotTagEvent $event) {
-            if ($event->key === 'fieldInput' && $event->tag && $event->field->multi) {
+            if ($event->key === 'fieldInput' && $event->tag && $event->field instanceof \verbb\formie\fields\Dropdown && $event->field->multi) {
                 $event->tag->attributes['data-autocomplete'] = true;
             }
         });

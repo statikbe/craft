@@ -6,6 +6,7 @@ use Craft;
 use craft\base\FieldInterface;
 use craft\console\Controller;
 use craft\elements\Asset;
+use craft\elements\conditions\ElementConditionRuleInterface;
 use craft\elements\Entry;
 use craft\elements\User;
 use craft\fields\Assets as AssetsField;
@@ -765,7 +766,7 @@ class ContentbuilderController extends Controller
                 // "has a value" / "is empty" on a relational field (e.g. an image): the variant only says filled (true) or not, the
                 // unsaved cell has no related elements, so match against the variant itself
                 if ($rule instanceof RelationalFieldConditionRule && in_array($rule->operator, ['notempty', 'empty'], true)) {
-                    $related = Craft::$app->getFields()->getFieldByUid($rule->fieldUid)?->handle;
+                    $related = Craft::$app->getFields()->getFieldByUid($rule->getFieldUid())?->handle;
                     $filled = !in_array($variant[$related] ?? null, [null, false, 0], true);
                     if ($filled !== ($rule->operator === 'notempty')) {
                         $variant[$field->handle] = null;
@@ -773,7 +774,7 @@ class ContentbuilderController extends Controller
                     }
                     continue;
                 }
-                if (!$rule instanceof ColumnWidthConditionRule && !$rule->matchElement($cell)) {
+                if ($rule instanceof ElementConditionRuleInterface && !$rule instanceof ColumnWidthConditionRule && !$rule->matchElement($cell)) {
                     $variant[$field->handle] = null;
                     break;
                 }
@@ -1177,8 +1178,9 @@ class ContentbuilderController extends Controller
                     $this->warnings[] = "{$context}.{$field->handle}: the \"{$entryType->name}\" entries have no \"{$handle}\" field.";
                 }
             }
-            $result['new' . (count($result) + 1)] = ['type' => $entryType->handle, 'enabled' => true, 'fields' => $fields];
-            if ($field->maxEntries && count($result) >= $field->maxEntries) {
+            $number = count($result) + 1;
+            $result['new' . $number] = ['type' => $entryType->handle, 'enabled' => true, 'fields' => $fields];
+            if ($field->maxEntries && $number >= $field->maxEntries) {
                 break;
             }
         }

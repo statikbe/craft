@@ -2,6 +2,8 @@ includes:
     - vendor/craftcms/phpstan/phpstan.neon
 parameters:
     level: 2
+    scanFiles:
+        - bootstrap.php # CRAFT_BASE_PATH
     paths:
         - modules
     excludePaths:

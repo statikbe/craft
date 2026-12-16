@@ -38,7 +38,7 @@ class ImageExtension extends AbstractExtension
      *     aspectRatio?: string,
      *     pictureClass?: string,
      *     imageClass?: string,
-     *     showPreview?: bool
+     *     showPreview?: bool,
      *     density?: int
      * } $options Optional array of rendering options
      * @return Markup The rendered image HTML markup
