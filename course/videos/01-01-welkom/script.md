@@ -25,4 +25,4 @@ Screen: Scroll terug naar boven en wijs de uitleg onder het veld **Introtekst** 
 
 ## 6. Hulp vinden
 Voice: Zit je vast? Kijk dan eerst op de helpsite: daar staan dezelfde video's met de uitleg ook in tekst. Vind je het antwoord niet, laat het ons dan weten.
-Screen: Open in hetzelfde tabblad de helpsite op de lijst **Craft 5**. Klik op **Entries** en scroll door de tekst onder de video.
+Screen: De startpagina van de helpsite. Scroll naar **Cursussen**, klik op **Bekijk alle lessen** en daarna op **Een nieuwe pagina aanmaken**. Scroll van de video naar de tekst eronder. Ga via het logo terug naar de startpagina en wijs het kaartje **Vind je het niet?** aan. Het adres van de site is niet te zien.

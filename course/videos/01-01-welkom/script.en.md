@@ -25,4 +25,4 @@ Screen: Scroll back to the top and point at the explanation under the **Intro te
 
 ## 6. Finding help
 Voice: Stuck? Have a look at the help site first: it has the same videos, with the explanation in text too. Can't find the answer? Then let us know.
-Screen: In the same tab, open the help site on the **Craft 5** list. Click **Entries** and scroll through the text below the video.
+Screen: The home page of the help site. Scroll to **Courses**, click **See all lessons** and then **Creating a new page**. Scroll from the video to the text below it. Go back to the home page through the logo and point at the **Can't find it?** card. The address of the site isn't visible.

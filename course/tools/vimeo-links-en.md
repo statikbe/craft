@@ -1,7 +1,6 @@
 # Vimeo links (English final videos, folder "Craft Course 2026 (English)", unlisted)
 
-01-01 (Welcome) not uploaded yet: waits for the help site rebrand.
-
+- 1.1 Welcome: how this series works and where to find help: https://vimeo.com/1255852683/021c17338f
 - 1.2 Logging in and finding your way in the control panel: https://vimeo.com/1251229344/447e6062e6
 - 1.3 Finding content: sections, search and the pencil: https://vimeo.com/1251229507/fb6b23156a
 - 2.1 Creating a new page: https://vimeo.com/1251229515/3c27ebe5c6
