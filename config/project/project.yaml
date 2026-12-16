@@ -1,4 +1,4 @@
-dateModified: 1797433846
+dateModified: 1797436232
 elementSources:
   craft\elements\Entry:
     -
@@ -652,7 +652,7 @@ plugins:
     edition: standard
     enabled: true
     licenseKey: BKLCIL7UDF2C3YXIA1QK1UAR
-    schemaVersion: 4.0.116
+    schemaVersion: 4.0.121
     settings:
       ajaxTimeout: 10
       alertEmails: null
@@ -776,7 +776,13 @@ plugins:
   knock-knock:
     edition: standard
     enabled: true
-    schemaVersion: 1.1.3
+    schemaVersion: 1.2.0
+    settings:
+      activityRetention: ''
+      checkInvalidLogins: false
+      invalidLoginWindowDuration: '3600'
+      lockoutDuration: ''
+      maxInvalidLogins: 10
   link-checker:
     edition: standard
     enabled: true
