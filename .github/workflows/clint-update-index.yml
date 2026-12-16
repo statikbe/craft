@@ -22,6 +22,7 @@ on:
       - 'clint/updates/**'
       - 'clint/src/**'
       - 'clint/package.json'
+      - 'frontend/.clint-applied'
       - '.github/workflows/clint-update-index.yml'
   push:
     branches: [develop, master]
@@ -29,6 +30,7 @@ on:
       - 'clint/updates/**'
       - 'clint/src/**'
       - 'clint/package.json'
+      - 'frontend/.clint-applied'
       - '.github/workflows/clint-update-index.yml'
 
 permissions:

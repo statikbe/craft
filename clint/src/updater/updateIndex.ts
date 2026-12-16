@@ -1,6 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import colors from 'colors';
+import { AppliedState } from './appliedState';
 import { ManifestUpdate } from './updateChecker';
 
 /**
@@ -33,6 +34,9 @@ export class UpdateIndex {
       .map((d) => d.name);
 
     const errors: string[] = [];
+    // The base install already contains every update, so each id must be in its own applied log:
+    // otherwise new projects see the update as pending.
+    const applied = new AppliedState().read();
     const updates: ManifestUpdate[] = [];
 
     for (const id of folders) {
@@ -46,6 +50,9 @@ export class UpdateIndex {
       }
       if (!fs.existsSync(changelogPath)) {
         errors.push(`${id}: missing CHANGELOG.md`);
+      }
+      if (!applied?.has(id)) {
+        errors.push(`${id}: missing in frontend/.clint-applied (add the id on its own line)`);
       }
 
       let uj: any = {};

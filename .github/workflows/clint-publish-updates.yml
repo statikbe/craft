@@ -71,6 +71,9 @@ jobs:
           # -f because clint/updates/index.json is gitignored on development branches by design.
           # It is absent from develop's tree, so this always has something to commit.
           git add -f clint/updates/index.json
+          # The base install's own applied log must not reach projects: Clint syncs the whole frontend/
+          # folder, and older CLI versions would overwrite the project's log with it.
+          git rm -q --cached frontend/.clint-applied
           git commit -m "chore(clint): publish update manifest for develop@${SRC}"
           echo "Publishing develop@${SRC} as $(git rev-parse --short HEAD) to clint-updates"
           git push origin HEAD:refs/heads/clint-updates --force
