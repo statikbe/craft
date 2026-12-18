@@ -74,12 +74,9 @@ gh pr review 456 --request-changes --body "Please update X"
 
 | Workflow | Runs on | What it does |
 | --- | --- | --- |
-| `staging.yml` | push to `develop` | Builds the frontend, uploads everything via SFTP, then runs `composer install` and `craft up` on the server |
-| `main.yml` | push to `master` | The same for production |
-| `demo.yml` | push to `demo` | Deploys the demo site |
-| `deploy-rectangle.yml` | push to `Rectangle` | Deploys the testing site with Deployer. Temporary: remove it when `Rectangle` is merged |
+| `deploy-craftdemo.yml` | push to `develop` | Deploys the course demo site (craftdemo.thekindkids.be) with Deployer, with the frontend built in the demo theme of `course/demo/theme/` |
 
-The SFTP deploy deletes files on the server that aren't in the repo, except `.env`, `vendor`, `storage/`, uploads and generated images.
+That's the only deploy of this repo: there is no separate staging or production site, and nothing deploys `master`.
 
 ## Other Workflows
 

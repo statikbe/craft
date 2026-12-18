@@ -11,7 +11,7 @@ description: Use this skill when working with GitHub using the gh CLI in this pr
 - **Default branch**: `develop` (not `main`)
 - **PR target**: Always `develop` unless explicitly stated otherwise
 - **CI**: Runs on push to `develop` and on all PRs — ECS linting via reusable workflow from `statikbe/.github`
-- **Deploy** (this repo): SFTP — `develop` deploys to staging, `master` deploys to production
+- **Deploy** (this repo): Deployer — `develop` deploys to the course demo site craftdemo.thekindkids.be (`deploy-craftdemo.yml`); there is no staging or production, and `master` deploys nowhere
 - **Projects made from the base install** don't deploy this way: they live on Bitbucket and deploy with Deployer (`bitbucket-pipelines.yml` + `deploy.php`), `develop` → staging, `main` → production
 - **Branch naming**: `feature/description`, `KarelJanVanHaute/issue559`, or issue-number prefixed like `582-description`
 

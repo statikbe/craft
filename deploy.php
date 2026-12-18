@@ -68,10 +68,10 @@ set('rsync', [
 // Hosts
 import('hosts.yml');
 
-// Testing server for the Rectangle branch (.github/workflows/deploy-rectangle.yml): the server details come from the GitHub
-// environment "rectangle" as environment variables, so they aren't in the repository. Staging .htaccess and robots.txt.
+// Course demo site craftdemo.thekindkids.be (.github/workflows/deploy-craftdemo.yml): the server details come from the GitHub
+// environment "craftdemo" as environment variables, so they aren't in the repository. Staging .htaccess and robots.txt.
 if (getenv('DEPLOY_HOST')) {
-    host('rectangle')
+    host('craftdemo')
         ->set('stage', 'testing')
         ->setHostname(getenv('DEPLOY_HOST'))
         ->setPort((int)(getenv('DEPLOY_PORT') ?: 22))
