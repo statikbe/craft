@@ -4,28 +4,46 @@ namespace modules\statik\console\controllers;
 
 use Craft;
 use craft\console\Controller;
+use craft\elements\Entry;
 use craft\helpers\Console;
 use craft\helpers\FileHelper;
-use craft\services\Path;
 use mikehaertl\shellcommand\Command;
+use verbb\formie\Formie;
+use verbb\formie\integrations\captchas\Recaptcha;
 use yii\console\ExitCode;
 
 class SetupController extends Controller
 {
-    private const SETUP_TRANSLATIONS_PATH = CRAFT_BASE_PATH . '/setup-translations';
     private const DEPLOY_FILES = [
         CRAFT_BASE_PATH . '/deploy.php',
         CRAFT_BASE_PATH . '/hosts.yml',
-        CRAFT_BASE_PATH . '/bitbucket-pipelines.yml',
     ];
     private const PROJECT_CODE_PLACEHOLDER = '[PROJECT_CODE_HERE]';
+    // Slug and title of the legal pages per site language; Craft creates the singles with the English section name and slug
+    private const LEGAL_PAGES = [
+        'cookiePolicy' => [
+            'default' => 'cookie-policy',
+            'nl' => ['cookiebeleid', 'Cookiebeleid'],
+            'fr' => ['politique-de-cookies', 'Politique de cookies'],
+        ],
+        'privacyPolicy' => [
+            'default' => 'privacy-policy',
+            'nl' => ['privacybeleid', 'Privacybeleid'],
+            'fr' => ['politique-de-confidentialite', 'Politique de confidentialité'],
+        ],
+        'accessibilityStatement' => [
+            'default' => 'accessibility-statement',
+            'nl' => ['toegankelijkheidsverklaring', 'Toegankelijkheidsverklaring'],
+            'fr' => ['declaration-d-accessibilite', 'Déclaration d’accessibilité'],
+        ],
+    ];
 
     // Public Methods
     // =========================================================================
     public function actionIndex(): int
     {
         if (!Craft::$app->getConfig()->getGeneral()->securityKey) {
-            $this->run('security-key');
+            $this->run('/setup/security-key');
             $this->stdout(PHP_EOL);
         }
 
@@ -57,39 +75,42 @@ class SetupController extends Controller
         $this->setSystemName();
         $this->setProjectCode();
         $this->removeAccountFlow();
+        $this->actionLegalPages();
         $this->setPostmarkKey();
         $this->setRecaptchaKey();
         $this->setupGit();
+
+        $this->stdout(PHP_EOL . "Before finishing: activate Redis (if needed) on the production server and fill in REDIS_HOSTNAME, REDIS_PORT and REDIS_PASSWORD in the production .env." . PHP_EOL . PHP_EOL, Console::FG_YELLOW);
 
         $this->stdout("All done! Happy coding!" . PHP_EOL, Console::FG_GREEN);
 
         return ExitCode::OK;
     }
 
-    public function actionInstallTranslationFiles(): int
+    /**
+     * Gives the legal pages (cookie policy, privacy policy, accessibility statement) a Dutch and French slug and title.
+     * Only pages that still have the English default slug are changed, so a page an editor renamed stays as it is.
+     */
+    public function actionLegalPages(): int
     {
-
-        $this->stdout("Installing translation files..." . PHP_EOL, Console::FG_GREEN);
-
-        /** @var Path $paths */
-        $paths = Craft::$app->path;
-        $paths->getSiteTranslationsPath();
-
-        if (!file_exists($paths->getSiteTranslationsPath())) {
-            $this->stdout("Creating translations folder..." . PHP_EOL, Console::FG_GREEN);
-            FileHelper::createDirectory($paths->getSiteTranslationsPath());
+        foreach (self::LEGAL_PAGES as $sectionHandle => $languages) {
+            foreach (Craft::$app->getSites()->getAllSites() as $site) {
+                $translation = $languages[substr($site->language, 0, 2)] ?? null;
+                if (!$translation) {
+                    continue;
+                }
+                $entry = Entry::find()->section($sectionHandle)->site($site)->status(null)->one();
+                if (!$entry || $entry->slug !== $languages['default']) {
+                    continue;
+                }
+                [$entry->slug, $entry->title] = $translation;
+                if (Craft::$app->getElements()->saveElement($entry)) {
+                    $this->stdout("$sectionHandle ($site->handle): /$entry->slug, $entry->title" . PHP_EOL, Console::FG_GREEN);
+                } else {
+                    $this->stderr("$sectionHandle ($site->handle): " . implode(' ', $entry->getFirstErrors()) . PHP_EOL, Console::FG_RED);
+                }
+            }
         }
-
-        if (FileHelper::isDirectoryEmpty($paths->getSiteTranslationsPath())) {
-            $this->stdout("Copying translation files..." . PHP_EOL, Console::FG_GREEN);
-            FileHelper::copyDirectory(self::SETUP_TRANSLATIONS_PATH, $paths->getSiteTranslationsPath());
-
-            return ExitCode::OK;
-        }
-
-        $this->stdout("Translations folder is not empty, copying the setup translations would overwrite existing translations." . PHP_EOL, Console::FG_YELLOW);
-        $this->stdout("If you want to copy the setup translations, you need to empty the translations folder first." . PHP_EOL, Console::FG_YELLOW);
-
         return ExitCode::OK;
     }
 
@@ -146,7 +167,7 @@ class SetupController extends Controller
                     }
                 }
 
-                $accountsFolder = Craft::$app->path->getSiteTemplatesPath() . '/_site/_account';
+                $accountsFolder = Craft::$app->path->getSiteTemplatesPath() . '/_site/pages/account';
                 if (is_dir($accountsFolder)) {
                     FileHelper::removeDirectory($accountsFolder);
                     if (!is_dir($accountsFolder)) {
@@ -214,6 +235,32 @@ class SetupController extends Controller
             } else {
                 $this->stdout("Key not found, aborting" . PHP_EOL, Console::FG_RED);
             }
+            $this->setEnvVar("RECAPTCHA_ENABLED", "true");
+            $this->enableFormieRecaptcha();
+        }
+    }
+
+    /**
+     * Formie 4 keeps its captcha settings in the database (not in project config): point its reCAPTCHA provider to the
+     * env vars, so a copy of the database works on every environment with that environment's keys
+     */
+    private function enableFormieRecaptcha(): void
+    {
+        $captcha = Formie::$plugin->getIntegrations()->getCaptchaByHandle('recaptcha');
+        if (!$captcha instanceof Recaptcha) {
+            $this->stdout("Formie's reCAPTCHA captcha not found, turn it on in Formie → Settings → Captchas" . PHP_EOL, Console::FG_RED);
+            return;
+        }
+
+        $captcha->setEnabled('$RECAPTCHA_ENABLED');
+        $captcha->type = 'v3';
+        $captcha->siteKey = '$RECAPTCHA_SITE_KEY';
+        $captcha->secretKey = '$RECAPTCHA_SECRET_KEY';
+
+        if (Formie::$plugin->getCaptchaProviders()->saveProvider($captcha)) {
+            $this->stdout("reCAPTCHA turned on in Formie. Turn it on per form in its Spam settings." . PHP_EOL, Console::FG_GREEN);
+        } else {
+            $this->stdout("Couldn't save Formie's reCAPTCHA captcha: " . implode(', ', $captcha->getErrorSummary(true)) . PHP_EOL, Console::FG_RED);
         }
     }
 

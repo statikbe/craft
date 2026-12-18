@@ -8,6 +8,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@master
+
+      # The frontend is built here and uploaded with the rest (package.json is in frontend/, public/frontend is gitignored).
+      # It needs vendor/ for the styling of the cookie banner; vendor/ itself isn't uploaded.
+      - name: PHP 8.4 and Composer
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+          extensions: bcmath, gd, intl, zip, pdo_mysql
+          coverage: none
+      - name: Composer install
+        run: composer install --prefer-dist --no-progress --no-interaction --no-dev
+      - name: Node (frontend/.nvmrc)
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: yarn
+          cache-dependency-path: frontend/yarn.lock
+      - name: Build the frontend
+        working-directory: frontend
+        run: |
+          yarn install --frozen-lockfile
+          yarn prod
+          yarn ckeditor
+
+      # --delete removes what isn't in the repo: leave out the folders the server fills itself (uploads, logs, backups, …)
       - name: FTP-Deploy-Action
         uses: SamKirkland/FTP-Deploy-Action@2.0.0
         env:
@@ -17,7 +43,7 @@ jobs:
           METHOD: sftp
           LOCAL_DIR: .
           REMOTE_DIR: ${{ secrets.SUB_DIR_LIVE }}
-          ARGS: --verbose --delete --exclude=.git --parallel=10 --exclude=.env --exclude=vendor --exclude=node_modules
+          ARGS: --verbose --delete --exclude=.git --parallel=10 --exclude=.env --exclude=vendor --exclude=node_modules --exclude=^storage/ --exclude=^public/files/ --exclude=^public/imager/ --exclude=^public/cpresources/
       - name: Post deploy script
         uses: appleboy/ssh-action@master
         with:
@@ -30,5 +56,3 @@ jobs:
             cd ${{ secrets.SUB_DIR_LIVE }}
             composer install
             php craft up
-            yarn install
-            yarn prod

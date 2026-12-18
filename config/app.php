@@ -28,6 +28,18 @@ return [
             ],
         ],
         'components' => [
+            'i18n' => [
+                'translations' => [
+                    // Dot-based keys used in templates/_site, e.g. 'contentBuilder.columns.table.swipe'|t("website name")
+                    'website_name' => [
+                        'class' => craft\i18n\PhpMessageSource::class,
+                        'sourceLanguage' => 'en-US',
+                        'basePath' => '@translations',
+                        'forceTranslation' => true,
+                    ],
+                ],
+            ],
+
             'path' => [
                 'class' => \modules\statik\services\CompliledPath::class,
             ],
@@ -68,7 +80,7 @@ return [
                 // doesn't fill up with keys that never expire on their own
                 'defaultDuration' => 86400,
             ],
-            'session' => function() {
+            'session' => function () {
                 // Store sessions in redis instead of the database, so session
                 // reads/writes don't hold up a DB connection on every request
                 $config = App::sessionConfig();
@@ -88,11 +100,11 @@ return [
                 $settings = App::mailSettings();
                 $settings->transportType = \craftcms\postmark\Adapter::class;
                 $settings->transportSettings = [
-                    'token' => getenv("POSTMARK_API_KEY"),
+                    'token' => App::env("POSTMARK_API_KEY"),
                 ];
                 return Craft::createObject(App::mailerConfig($settings));
             },
-            'db' => function() {
+            'db' => function () {
                 $config = craft\helpers\App::dbConfig();
                 // Enable profiling for the debug toolbar
                 $config['enableProfiling'] = App::parseBooleanEnv('$DB_PROFILING') ?: false;
@@ -111,7 +123,7 @@ return [
                 $settings = App::mailSettings();
                 $settings->transportType = \craftcms\postmark\Adapter::class;
                 $settings->transportSettings = [
-                    'token' => getenv("POSTMARK_API_KEY"),
+                    'token' => App::env("POSTMARK_API_KEY"),
                 ];
                 return Craft::createObject(App::mailerConfig($settings));
             },

@@ -1,0 +1,418 @@
+allowLineBreaksInTitles: false
+color: sky
+description: null
+fieldLayouts:
+  6a84928d-bca6-417b-9ffc-4729762c45db:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-10-16T15:11:41+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 838aabf9-a30e-4616-ad7c-b89fe15d7cae # Title (anchor)
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5b6a19f8-e5e4-4e94-9c46-030b8bbffc3f
+            userCondition: null
+            warning: null
+            width: 75
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 78e118aa-917a-44df-977e-7eb1c9b7709a # Lightswitch (default on)
+            handle: showTitle
+            instructions: 'Off: only screen readers read the title. It still has to describe the content below.'
+            label: 'Show title'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: bb49ee20-2587-46f6-8f0f-90fc51fd21a6
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 5d7250f9-a00c-4732-a743-b46bb5d11646 # CKEditor standard
+            handle: text
+            instructions: null
+            label: Intro
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c98003ef-2653-46ed-9cbc-6be58f374bfc
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-10-16T14:54:26+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 446e52b3-3326-4f8a-b944-4fa27bd34127 # Overview options
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d206b108-accc-4631-b493-7013ea51ef76
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-10-16T15:08:30+00:00'
+            editCondition: null
+            elementCondition:
+              class: craft\elements\conditions\entries\EntryCondition
+              conditionRules:
+                -
+                  class: craft\fields\conditions\OptionsFieldConditionRule
+                  fieldUid: 446e52b3-3326-4f8a-b944-4fa27bd34127 # Overview options
+                  layoutElementUid: d206b108-accc-4631-b493-7013ea51ef76
+                  operator: in
+                  uid: ccfa0369-b247-44b7-b8eb-eebf300f5f74
+                  values:
+                    - entries
+              elementType: craft\elements\Entry
+              fieldContext: global
+            elementEditCondition: null
+            fieldUid: 776fa716-10bb-48bb-ae08-28870f9d77e7 # Entries
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e2c729c7-6fa4-4cb0-86a7-34f9840111bd
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-10-16T15:08:30+00:00'
+            editCondition: null
+            elementCondition:
+              class: craft\elements\conditions\entries\EntryCondition
+              conditionRules:
+                -
+                  class: craft\fields\conditions\OptionsFieldConditionRule
+                  fieldUid: 446e52b3-3326-4f8a-b944-4fa27bd34127 # Overview options
+                  layoutElementUid: d206b108-accc-4631-b493-7013ea51ef76
+                  operator: in
+                  uid: 7ba336a8-78cc-4990-b28a-346833bdba6d
+                  values:
+                    - news
+              elementType: craft\elements\Entry
+              fieldContext: global
+            elementEditCondition: null
+            fieldUid: 7680a9e1-88c1-4732-95df-59380954aa3b # News entries
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b50f884c-79aa-4cc8-ab30-423f3aaaf223
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-10-16T15:08:30+00:00'
+            editCondition: null
+            elementCondition:
+              class: craft\elements\conditions\entries\EntryCondition
+              conditionRules:
+                -
+                  class: craft\fields\conditions\OptionsFieldConditionRule
+                  fieldUid: 446e52b3-3326-4f8a-b944-4fa27bd34127 # Overview options
+                  layoutElementUid: d206b108-accc-4631-b493-7013ea51ef76
+                  operator: in
+                  uid: 97d85687-4690-40c6-829a-50a37ab6a6f3
+                  values:
+                    - calendar
+              elementType: craft\elements\Entry
+              fieldContext: global
+            elementEditCondition: null
+            fieldUid: be76f337-3584-413e-84a4-71a56a44a9ae # Calendar entries
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 82f18a9d-7d56-45ae-b7ce-c00726f8b04f
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-10-16T15:08:30+00:00'
+            editCondition: null
+            elementCondition:
+              class: craft\elements\conditions\entries\EntryCondition
+              conditionRules:
+                -
+                  class: craft\fields\conditions\OptionsFieldConditionRule
+                  fieldUid: 446e52b3-3326-4f8a-b944-4fa27bd34127 # Overview options
+                  layoutElementUid: d206b108-accc-4631-b493-7013ea51ef76
+                  operator: in
+                  uid: 7b8f253a-d88d-4a73-9c2e-5de31fee15aa
+                  values:
+                    - knowledgeBase
+              elementType: craft\elements\Entry
+              fieldContext: global
+            elementEditCondition: null
+            fieldUid: d92e5aa7-4a67-4736-9944-e506cf30974a # Knowledge base entries
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0d05eec6-80de-4108-81fb-3915d08c7c3b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-10-16T15:08:30+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7a3861ce-ab1f-44e3-ade7-969d3de8872c # Overview type
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a633f8a8-d1ca-4619-bb6d-83365a5c1ac5
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition:
+              class: craft\elements\conditions\entries\EntryCondition
+              conditionRules:
+                -
+                  class: statikbe\trinity\conditions\ColumnWidthConditionRule
+                  operator: ni
+                  uid: addce098-b149-45dd-824b-ee7948ff5844
+                  values:
+                    - '50'
+              elementType: craft\elements\Entry
+              fieldContext: global
+            elementEditCondition: null
+            fieldUid: 241c22c4-2f47-43d5-9787-5c836f451e97 # Card layout
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d4e8ade6-235b-469d-b4de-5662b5d4bcb7
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition:
+              class: craft\elements\conditions\entries\EntryCondition
+              conditionRules:
+                -
+                  class: craft\fields\conditions\OptionsFieldConditionRule
+                  fieldUid: 7a3861ce-ab1f-44e3-ade7-969d3de8872c # Overview type
+                  layoutElementUid: a633f8a8-d1ca-4619-bb6d-83365a5c1ac5
+                  operator: in
+                  uid: 609c48dc-4796-4e86-93c5-8b00663940c7
+                  values:
+                    - grid
+                -
+                  class: statikbe\trinity\conditions\ColumnWidthConditionRule
+                  operator: ni
+                  uid: eb6d5e0a-5796-4208-9f1c-77f4680549fc
+                  values:
+                    - '50'
+              elementType: craft\elements\Entry
+              fieldContext: global
+            elementEditCondition: null
+            fieldUid: b58b47cd-c00d-4ef4-8246-c8c52949c561 # Lightswitch (default off)
+            handle: highlightFirst
+            instructions: 'The first card large on the left, the next two smaller (image left) on the right. Three cards; on small screens all stacked. Not in a half column: there the cards are always image left, one under the other.'
+            label: 'Highlight the first card'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1bddd95b-01d3-47f7-815d-fc63bb162172
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-10-16T15:08:30+00:00'
+            editCondition: null
+            elementCondition:
+              class: craft\elements\conditions\entries\EntryCondition
+              conditionRules:
+                -
+                  class: craft\fields\conditions\OptionsFieldConditionRule
+                  fieldUid: 446e52b3-3326-4f8a-b944-4fa27bd34127 # Overview options
+                  layoutElementUid: d206b108-accc-4631-b493-7013ea51ef76
+                  operator: in
+                  uid: 3c302fe9-402d-4546-88fd-46efc5032718
+                  values:
+                    - news
+                    - calendar
+                    - knowledgeBase
+              elementType: craft\elements\Entry
+              fieldContext: global
+            elementEditCondition: null
+            fieldUid: 78e118aa-917a-44df-977e-7eb1c9b7709a # Lightswitch (default on)
+            handle: dynamicFill
+            instructions: null
+            label: 'Dynamically fill'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ba1cc7f2-27a6-4b6a-9ded-f625c27c0674
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition:
+              class: craft\elements\conditions\entries\EntryCondition
+              conditionRules:
+                -
+                  class: craft\fields\conditions\OptionsFieldConditionRule
+                  fieldUid: 446e52b3-3326-4f8a-b944-4fa27bd34127 # Overview options
+                  layoutElementUid: d206b108-accc-4631-b493-7013ea51ef76
+                  operator: in
+                  uid: 371d1768-3c1e-4803-af7f-33cc1a15af79
+                  values:
+                    - news
+                -
+                  class: craft\fields\conditions\LightswitchFieldConditionRule
+                  fieldUid: 78e118aa-917a-44df-977e-7eb1c9b7709a # Lightswitch (default on)
+                  layoutElementUid: ba1cc7f2-27a6-4b6a-9ded-f625c27c0674
+                  uid: ff0dcf03-8a2b-43ce-b572-a6bfa651bed2
+                  value: true
+                -
+                  class: modules\statik\conditions\PageSectionConditionRule
+                  operator: in
+                  uid: bc11a29a-803a-406b-af9c-cd0f06e732b2
+                  values:
+                    - c576870d-abd8-46aa-8fe5-cdd12c40dfa8 # News items
+              elementType: craft\elements\Entry
+              fieldContext: global
+            elementEditCondition: null
+            fieldUid: cfe5d5e0-2574-4b27-990d-9d28b1232d7f # Related news
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: cfba2972-51fc-4fc0-9dbd-ccdec60c5d8c
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-10-16T15:14:04+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: a6fe6d43-d8da-435f-940b-304b98c25eac # Link
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5cce8457-f99a-44f9-872f-7ebfa0f71ac4
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 5118e6fd-6b01-4f3d-8aa0-31cee2f475ba # Link position
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b243274e-b96d-4c49-8c1c-e997aa957cfe
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: fcc61dc4-8c1f-45bb-880f-a27458484492
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f5036827-2f12-4c47-8a20-6118776dfb23 # Mobile order
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 60812206-8fc1-4c9d-bade-0ae88c64b9f3
+            userCondition: null
+            warning: null
+            width: 100
+        name: Mobile
+        uid: be13a94a-e355-413c-82c0-d382fa70be38
+        userCondition: null
+    thumbFieldKey: null
+handle: cellOverview
+hasTitleField: false
+icon: grid
+name: 'Cell – Overview'
+showSlugField: false
+showStatusField: false
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: "{{ blockTitle|length ? blockTitle : 'Overview of {source} in a {type}'|t('site', {source: (object.overviewOptions.label ?? '')|t('site')|lower, type: (object.overviewType.label ?? '')|t('site')|lower}) }}"

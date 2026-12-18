@@ -7,6 +7,7 @@ use craft\elements\Asset;
 use Twig\Extension\AbstractExtension;
 use Twig\Markup;
 use Twig\TwigFilter;
+use Vanderlee\Syllable\Cache\File;
 use Vanderlee\Syllable\Syllable;
 
 class HyphenateExtension extends AbstractExtension
@@ -29,7 +30,10 @@ class HyphenateExtension extends AbstractExtension
                 $language = strtolower(explode('-', Craft::$app->language)[0]);
                 $language = $language === 'en' ? 'en-us' : $language;
                 $syllable = new Syllable($language);
-                $syllable->getCache()->setPath(Craft::$app->getPath()->getTempPath());
+                $cache = $syllable->getCache();
+                if ($cache instanceof File) {
+                    $cache->setPath(Craft::$app->getPath()->getTempPath());
+                }
                 $syllable->setMinWordLength($minimumWordLength);
                 return $syllable->hyphenateHtmlText($source);
             });

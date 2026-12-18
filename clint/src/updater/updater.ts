@@ -273,6 +273,8 @@ export class Updater {
             item.startsWith('/') && item.endsWith('/') ? new RegExp(item.slice(1, -1)) : item
           )
         : [];
+      // The applied log belongs to the project: the base install's own copy must never overwrite it.
+      frontendExcludeFromSync.push(/(^|\/)\.clint(-applied|\.lock)/);
       const syncOptions: any = { exclude: frontendExcludeFromSync, ref: sha };
       if (updateJson.frontend.modify) {
         syncOptions.forceSync = updateJson.frontend.modify;
@@ -345,13 +347,17 @@ export class Updater {
    * Applies find/replace rules.
    *  - `from` of the form `/pattern/g` becomes a global RegExp; anything else is a literal string.
    *    (Plain-string replace is FIRST-occurrence only; use `/.../g` for all occurrences.)
-   *  - `allowEmptyPaths` is intentionally NOT set, so a rule whose target files do not exist fails
-   *    loudly and blocks recording, rather than silently succeeding.
+   *  - A rule whose target files do not exist fails loudly and blocks recording, rather than silently
+   *    succeeding. `"optional": true` on a rule skips it instead: for files only some projects have
+   *    (e.g. one rule for the old template path and one for the new path).
    * Authors must write `from` so it matches only the pre-state, making a re-run a no-op.
    */
   private findAndReplaceInFile(options: any[]) {
     const prepared = options.map((item) => {
-      const copy = { ...item };
+      const { optional, ...copy } = item;
+      if (optional === true) {
+        copy.allowEmptyPaths = true;
+      }
       if (typeof copy.from === 'string' && copy.from.startsWith('/') && copy.from.endsWith('/g')) {
         copy.from = new RegExp(copy.from.slice(1, -2), 'g');
       }

@@ -10,6 +10,7 @@ use function is_numeric;
 class ValidateInputExtension extends AbstractExtension
 {
     private const COMMON_QUERY_CHARACTERS_REGEX = "/^[\p{L}\p{M}0-9.!?@;:\s'\"\-]+$/u";
+
     public function getTests(): array
     {
         return [
@@ -46,7 +47,7 @@ class ValidateInputExtension extends AbstractExtension
         }
 
         if (!is_array($input)) {
-            return preg_match(self::COMMON_QUERY_CHARACTERS_REGEX, $input);
+            return preg_match(self::COMMON_QUERY_CHARACTERS_REGEX, $input) === 1;
         }
 
         foreach ($input as $value) {

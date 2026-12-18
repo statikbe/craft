@@ -1,4 +1,4 @@
-dateModified: 1782137858
+dateModified: 1797436232
 elementSources:
   craft\elements\Entry:
     -
@@ -60,7 +60,7 @@ elementSources:
       type: heading
     -
       disabled: false
-      key: 'single:4c32edae-2824-4f0f-b38b-2477d2500dfe' # News Overview
+      key: 'single:4c32edae-2824-4f0f-b38b-2477d2500dfe' # News overview
       page: Entries
       tableAttributes:
         - slug
@@ -72,6 +72,7 @@ elementSources:
       defaultSort:
         - postDate
         - desc
+      defaultViewMode: ''
       disabled: false
       key: 'section:c576870d-abd8-46aa-8fe5-cdd12c40dfa8' # News items
       page: Entries
@@ -88,6 +89,88 @@ elementSources:
       defaultViewMode: ''
       disabled: false
       key: 'section:01faae48-e031-4496-af0c-89de7f12eccd' # News categories
+      page: Entries
+      tableAttributes:
+        - dateCreated
+        - dateUpdated
+        - revisionCreator
+        - link
+      type: native
+    -
+      heading: Calendar
+      key: 'heading:ed8aab09-1044-4c9e-9dc9-fad4b2352779'
+      page: Entries
+      type: heading
+    -
+      key: 'single:e87f16c8-d210-44b0-82c7-245a599be1c2' # Calendar overview
+      page: Entries
+      type: native
+    -
+      defaultSort:
+        - postDate
+        - desc
+      defaultViewMode: ''
+      disabled: false
+      key: 'section:71427fd1-88a7-4aa8-835d-f52d0a6ea108' # Calendar
+      page: Entries
+      tableAttributes:
+        - dateCreated
+        - dateUpdated
+        - revisionCreator
+        - link
+      type: native
+    -
+      key: 'section:7134efc9-ac91-4ae8-af0c-5e006432912e' # Calendar categories
+      page: Entries
+      type: native
+    -
+      heading: 'Knowledge base'
+      key: 'heading:dd0aeecf-c513-48cf-89b8-9b1713d70d08'
+      page: Entries
+      type: heading
+    -
+      key: 'single:f7242cbe-c3c1-47de-9473-3663c28d2b7e' # Knowledge base overview
+      page: Entries
+      type: native
+    -
+      defaultSort:
+        - postDate
+        - desc
+      defaultViewMode: ''
+      disabled: false
+      key: 'section:150ff641-15b2-4323-a5ce-9a3d5d31f336' # Knowledge base
+      page: Entries
+      tableAttributes:
+        - dateCreated
+        - dateUpdated
+        - revisionCreator
+        - link
+      type: native
+    -
+      key: 'section:590005d2-aa78-44d0-8c93-512b3859d701' # Knowledge base categories
+      page: Entries
+      type: native
+    -
+      heading: People
+      key: 'heading:d7f972bb-ad27-4fd8-a307-8f254eede11b'
+      page: Entries
+      type: heading
+    -
+      key: 'section:77a6048e-331f-47e1-b204-798a92ccda0c' # Team
+      page: Entries
+      type: native
+    -
+      heading: Partners
+      key: 'heading:29d0c2a1-1b9a-4817-8e7f-5539eec35d5d'
+      page: Entries
+      type: heading
+    -
+      defaultSort:
+        - structure
+        - asc
+      defaultViewMode: ''
+      disabled: false
+      key: 'section:db5d52f3-dbe9-4030-bfe2-aab3966d6029' # Partners
       page: Entries
       tableAttributes:
         - dateCreated
@@ -162,7 +245,7 @@ elementSources:
       type: native
     -
       disabled: false
-      key: 'single:53c1af4c-0fbd-4811-a028-67fed65195b9' # Forgot Password Confirmation
+      key: 'single:53c1af4c-0fbd-4811-a028-67fed65195b9' # Forgot password confirmation
       page: Entries
       tableAttributes:
         - slug
@@ -172,7 +255,7 @@ elementSources:
       type: native
     -
       disabled: false
-      key: 'single:8e583282-1fec-4444-822f-37b2d5961f28' # Set Password
+      key: 'single:8e583282-1fec-4444-822f-37b2d5961f28' # Set password
       page: Entries
       tableAttributes:
         - slug
@@ -182,7 +265,7 @@ elementSources:
       type: native
     -
       disabled: false
-      key: 'single:4703bf34-5e13-4da1-aff6-d04c0bba024b' # Set Password Confirmation
+      key: 'single:4703bf34-5e13-4da1-aff6-d04c0bba024b' # Set password confirmation
       page: Entries
       tableAttributes:
         - slug
@@ -236,7 +319,7 @@ elementSources:
         - link
       type: native
     -
-      key: 'single:99a435d2-9c12-4ef6-8b3b-2a9915d4216b' # Accessibility Statement
+      key: 'single:99a435d2-9c12-4ef6-8b3b-2a9915d4216b' # Accessibility statement
       page: Entries
       type: native
     -
@@ -261,7 +344,7 @@ elementSources:
       type: native
     -
       disabled: false
-      key: 'single:fa6e0764-a31c-4304-a4d7-76bd3a679e3e' # 503
+      key: 'single:fa6e0764-a31c-4304-a4d7-76bd3a679e3e' # System offline
       page: Entries
       tableAttributes:
         - slug
@@ -275,7 +358,7 @@ elementSources:
         - asc
       defaultViewMode: cards
       disabled: false
-      key: 'single:6f79e12f-9d80-4f17-ae51-5160127975ec' # Site Settings
+      key: 'single:6f79e12f-9d80-4f17-ae51-5160127975ec' # Site settings
       page: 'Site settings'
       tableAttributes:
         - dateCreated
@@ -305,113 +388,203 @@ fs:
     url: '@baseUrl/files/'
 meta:
   __names__:
-    0ae7aca0-8626-4182-9eec-e9aed42c8f8f: 'Title + Text' # Title + Text
+    0ae7aca0-8626-4182-9eec-e9aed42c8f8f: 'Title + text' # Title + text
+    0c3f8d83-5dad-43c6-9eec-08a5cdff4872: 'Alle inzendingen' # Alle inzendingen
+    0c31f4ee-82f8-4d80-9cfe-01286c17cc46: 'Mobile table' # Mobile table
+    0dda4c89-0265-41b5-bf85-6bbe323a3319: 'Grid layout' # Grid layout
+    1b777ca4-055f-4096-be29-745ee07b6de3: Entry # Entry
+    1c3ebef0-b807-4acb-a4b3-b6e82ec70c6a: Numbers # Numbers
     1c4e3f0f-ca9b-474d-a460-48f45133c763: 'Forgot password' # Forgot password
-    1e4267e1-8d5f-4312-8458-86b19bc17d74: 'Text (2 columns)' # Text (2 columns)
-    1ea43556-c1c6-4ae7-9c49-48498a82f797: 'CK Editor - Extended' # CK Editor - Extended
+    1e4267e1-8d5f-4312-8458-86b19bc17d74: 'Text columns' # Text columns
+    1ea43556-c1c6-4ae7-9c49-48498a82f797: 'CKEditor extended' # CKEditor extended
+    1ee77cc4-bdb3-491b-92ac-62e8487102fc: Active # Active
     01faae48-e031-4496-af0c-89de7f12eccd: 'News categories' # News categories
     2a768305-5971-43c0-a2f4-415e648c6a45: Category # Category
+    2c36e84d-684f-4e2b-b98d-a9f15a3c8ce8: Partner # Partner
+    02d51716-24b5-4226-8fc7-021b544878d6: 'Cell – Table' # Cell – Table
+    02ef93ee-52fd-4f86-8349-4c764819d0af: Logo # Logo
     2f8a6ddc-4ab7-4f9f-a2ea-72c6cb387f38: 'Overview description' # Overview description
     2fc9314d-a36d-4952-bc62-530aed9da924: Statik # Statik
+    3bcba86c-5585-4358-91c0-03fcb5367890: 'Cell – Video' # Cell – Video
+    03cc5cce-1686-4261-bceb-055f818990f5: 'Cell – FAQ' # Cell – FAQ
     4a2bad07-8d89-4689-b0bf-774eed764660: 'Overview title' # Overview title
-    4c32edae-2824-4f0f-b38b-2477d2500dfe: 'News Overview' # News Overview
-    4cfdbd85-009b-4c7f-a53c-1a4650483498: Embed # Embed
+    4bd7dd2a-ee9a-4300-ace3-fc881ad3573f: 'First name' # First name
+    4c32edae-2824-4f0f-b38b-2477d2500dfe: 'News overview' # News overview
+    4cfdbd85-009b-4c7f-a53c-1a4650483498: 'Text + embed' # Text + embed
+    4e65ab17-d8be-40c2-9e25-04a048ca13ce: 'Image gallery type' # Image gallery type
     05aba0e3-e1de-4bf3-8a07-5c9f3ef9475c: 'Edit profile' # Edit profile
     5d236e94-b6a8-472c-9296-a5c992cdd49a: Contact # Contact
-    5d7250f9-a00c-4732-a743-b46bb5d11646: 'CK Editor - Standard' # CK Editor - Standard
+    5d7250f9-a00c-4732-a743-b46bb5d11646: 'CKEditor standard' # CKEditor standard
+    6b0652b6-6958-406c-b339-658bb7de1ccc: 'Cell – Embed' # Cell – Embed
+    6ca6a157-b84f-4604-8922-c62e165e111c: Date # Date
     6ca94949-c3f4-465d-88c7-3d4736d97ed4: Address # Address
+    6d3275c1-36e2-4b8e-a579-e5364f2a8ed1: 'Cell – Numbers' # Cell – Numbers
     6de046f0-6167-4af1-aa91-ffaf83e36a14: NL # NL
-    6f79e12f-9d80-4f17-ae51-5160127975ec: 'Site Settings' # Site Settings
-    7b5ab248-6255-4b42-88bc-80c1dee62b20: 'Call To Action' # Call To Action
-    8be24311-d95b-441d-aeed-00461fcc4cc4: 'Plain Text (Translatable)' # Plain Text (Translatable)
-    8c9b2c5d-02c2-4105-83ed-93563621e752: 'Position Left/Right' # Position Left/Right
-    8e583282-1fec-4444-822f-37b2d5961f28: 'Set Password' # Set Password
+    6f79e12f-9d80-4f17-ae51-5160127975ec: 'Site settings' # Site settings
+    7a3861ce-ab1f-44e3-ade7-969d3de8872c: 'Overview type' # Overview type
+    7b5ab248-6255-4b42-88bc-80c1dee62b20: 'Call to action' # Call to action
+    7be55f5e-987d-4988-8161-1e2b325eeb47: 'Cell – Team' # Cell – Team
+    7cc776fc-0703-46ba-b617-3c22ebad1413: 'Last name' # Last name
+    8be24311-d95b-441d-aeed-00461fcc4cc4: 'Plain text (translatable)' # Plain text (translatable)
+    8c9b2c5d-02c2-4105-83ed-93563621e752: 'Position left/right' # Position left/right
+    8e583282-1fec-4444-822f-37b2d5961f28: 'Set password' # Set password
     8ff8437a-a38f-47f0-b489-1701614eec3f: 'Header image' # Header image
     9a0dd6a8-9ebb-44f8-a62a-03f12bf2a504: Author # Author
     9abed6d9-3042-4dd4-add0-3115a6e2693b: 'Image position' # Image position
-    9f39fdda-793c-4506-9dd4-e764d46cad28: 'Contentbuilder Page' # Contentbuilder Page
+    9f8fbc34-dca9-48d6-8571-bd1746f85fd0: Link # Link
+    9f39fdda-793c-4506-9dd4-e764d46cad28: 'Content builder page' # Content builder page
     15ed2b72-8955-4cec-93f8-9736a9e50e80: 'Overview image' # Overview image
+    17e97134-5e6e-44b1-ba39-b02fd98164c1: 'Spacing above' # Spacing above
+    20b03862-fbca-48d3-a5ba-535fb6ff8459: 'Cell – Call to action' # Cell – Call to action
     24bd0074-b53d-404d-9285-a0be9f26bbd4: Overview # Overview
-    38d9a1df-dc50-4155-9a92-adb2be0b5f34: 'Social Links' # Social Links
+    25e9c1c5-3f06-4c08-a851-a43223b6a46d: 'Cell – Partners' # Cell – Partners
+    27e3eb0b-cb01-4ce4-94b1-f52166f7f226: 'Images layouts' # Images layouts
+    037a67b7-a3aa-4928-aeed-1d39cb164c96: 'Author image position' # Author image position
+    38d9a1df-dc50-4155-9a92-adb2be0b5f34: 'Social links' # Social links
     39f07216-d49a-4917-b05e-bec26f425843: Caption # Caption
+    42d6cedb-a8c4-45cb-abc9-735799cfdaa0: 'Knowledge base item' # Knowledge base item
+    44c73596-f1ba-4f3a-a71a-dcb74645eb4e: 'Card info' # Card info
     45b7c78f-587d-441b-bbd1-605ca629d0bd: Pages # Pages
-    53c1af4c-0fbd-4811-a028-67fed65195b9: 'Forgot Password Confirmation' # Forgot Password Confirmation
-    56d715d0-6a9d-4562-9c66-e5b4caad7f44: 'Content Builder' # Content Builder
+    53c1af4c-0fbd-4811-a028-67fed65195b9: 'Forgot password confirmation' # Forgot password confirmation
+    54a618e6-c20f-4341-b194-d37c5b9a2589: 'End date' # End date
+    54f54114-0d0a-4860-9db3-3133d8d7bf8a: 'Job title' # Job title
+    56d715d0-6a9d-4562-9c66-e5b4caad7f44: 'Content builder' # Content builder
+    58a5b291-3206-4425-a43d-b73fc06fe746: 'Grid cells' # Grid cells
+    61c5a741-b746-4ab3-b10b-faf8c334b28b: 'End time' # End time
     61cbb04c-ab3f-421e-bb8f-9e81ecc0da41: Site # Site
-    68c6a8e9-4391-473a-8b44-293bb38d1f32: 'Contact Form FR' # Contact Form FR
-    71d59fcf-f766-4db1-a6fe-87bf1ce1b1ba: 'Call to action' # Call to action
+    63cf523d-2672-49aa-aa11-c1c83d4e2d4b: Date # Date
+    67af7908-4efd-49a7-9751-6f8bb651b1e7: 'Position (left, right, full)' # Position (left, right, full)
     74a30650-eb90-462f-a104-de1d41ac8221: Form # Form
     74b929e4-c99f-4da0-80c7-16d8434d09f6: FAQ # FAQ
-    75c71ec6-7c59-460d-bac3-80ae2ee887a5: 'Site Settings' # Site Settings
-    78e118aa-917a-44df-977e-7eb1c9b7709a: 'Lightswitch (Default On)' # Lightswitch (Default On)
+    75c71ec6-7c59-460d-bac3-80ae2ee887a5: 'Site settings' # Site settings
+    76da4d69-1e42-476b-9c20-d9cacd62a469: Number # Number
+    77a6048e-331f-47e1-b204-798a92ccda0c: Team # Team
+    77ed426a-f8b9-43da-b5f6-f59e0d37d5c3: 'Start date' # Start date
+    78e118aa-917a-44df-977e-7eb1c9b7709a: 'Lightswitch (default on)' # Lightswitch (default on)
+    80b4c7f0-5b9b-4f06-9fdc-06be0b3c12ff: 'Content row' # Content row
+    082a8d53-af95-4d5f-b4bf-4a1464180266: 'Email address' # Email address
     82edb6db-a497-4e37-8c25-5d4d210f0c81: 'Search keywords' # Search keywords
     89c47888-bddf-4633-9352-1d5dc3bb452f: Home # Home
-    99a435d2-9c12-4ef6-8b3b-2a9915d4216b: 'Accessibility Statement' # Accessibility Statement
+    091c8967-0705-4646-bb7f-d554dcc354dc: 'Author role' # Author role
+    99a435d2-9c12-4ef6-8b3b-2a9915d4216b: 'Accessibility statement' # Accessibility statement
     109f5d44-e366-49e7-826d-6b13de779861: News # News
+    150ff641-15b2-4323-a5ce-9a3d5d31f336: 'Knowledge base' # Knowledge base
+    241c22c4-2f47-43d5-9787-5c836f451e97: 'Card layout' # Card layout
+    241dc494-5167-4009-b537-e4976bfd8064: 'Related knowledge base items' # Related knowledge base items
     361daec5-5ea3-4d9f-957f-f39c78bb595e: Profile # Profile
     0396f80c-a192-4beb-a6e7-075075cf0f70: Image # Image
+    446e52b3-3326-4f8a-b944-4fa27bd34127: 'Overview options' # Overview options
+    534b4ff6-e1c7-44c4-9a95-80b0cf7c24ec: Location # Location
+    597a8ecf-974f-43b0-a269-d056ce5f5810: Draft # Draft
+    636bcd16-19df-414e-8a14-5443a3bc8d8c: 'Cell – Overview' # Cell – Overview
     640b2fe5-663c-4a9a-9189-57771af174b0: Embed # Embed
     683cbd88-ef11-45e0-83b4-e20d03f6ea6b: 'Image width' # Image width
     684ece64-c23a-4abf-9574-f2c053d496e8: Register # Register
     776fa716-10bb-48bb-ae08-28870f9d77e7: Entries # Entries
-    838aabf9-a30e-4616-ad7c-b89fe15d7cae: 'Title (Anchor)' # Title (Anchor)
+    785b63bf-1ec6-41ba-8e0b-8a2b72b102dc: 'Text + table' # Text + table
+    838aabf9-a30e-4616-ad7c-b89fe15d7cae: 'Title (anchor)' # Title (anchor)
+    905d6e97-47aa-4294-9a6c-c1e331654dd2: Photo # Photo
     979c3eeb-f99a-4ca1-bcbe-ce9298a4e4ca: 'Public Files' # Public Files
-    1722d8e6-c1d8-4e9c-824e-c97bb31fc8e6: GTM-Body # GTM-Body
+    997ba6fd-8f62-4297-86df-b700705311c4: 'Card type' # Card type
+    1722d8e6-c1d8-4e9c-824e-c97bb31fc8e6: 'GTM body' # GTM body
     3196b984-5af4-44dd-a6db-ac2c8f7924d9: 'Content Managers' # Content Managers
-    03498d1a-eb01-4cb2-9e2b-623015ed0d85: 'Link Style' # Link Style
-    3857f4aa-a319-44ec-8b5e-d907d3d1bf31: 'Background Color' # Background Color
-    4703bf34-5e13-4da1-aff6-d04c0bba024b: 'Set Password Confirmation' # Set Password Confirmation
+    03498d1a-eb01-4cb2-9e2b-623015ed0d85: 'Link style' # Link style
+    3857f4aa-a319-44ec-8b5e-d907d3d1bf31: 'Background color' # Background color
+    4703bf34-5e13-4da1-aff6-d04c0bba024b: 'Set password confirmation' # Set password confirmation
+    5118e6fd-6b01-4f3d-8aa0-31cee2f475ba: 'Link position' # Link position
     5611e98d-93ec-4bd4-95dd-18f282b8c5e8: Home # Home
+    7134efc9-ac91-4ae8-af0c-5e006432912e: 'Calendar categories' # Calendar categories
     7256a782-20ff-4771-9d85-ed3f49e13ef4: Quote # Quote
+    7680a9e1-88c1-4732-95df-59380954aa3b: 'News entries' # News entries
+    8726a358-3490-4711-8fce-d8f6a5deaa55: 'Partners type' # Partners type
     9084b802-1468-4763-a867-2e4b1ebd3f09: 'Show larger version in popup' # Show larger version in popup
-    37471b2c-6c44-4b1a-bc50-3788e9de05d5: Hero # Hero
-    44549f86-4264-4c94-964c-a927c53c2a38: 'Author Image' # Author Image
-    66954acb-77ba-4c75-9659-f3976770df07: 'CK Editor - Simple' # CK Editor - Simple
+    44549f86-4264-4c94-964c-a927c53c2a38: 'Author image' # Author image
+    66954acb-77ba-4c75-9659-f3976770df07: 'CKEditor simple' # CKEditor simple
+    71427fd1-88a7-4aa8-835d-f52d0a6ea108: Calendar # Calendar
     072209d1-1c68-4ee5-9a66-a209b518da6d: Mail # Mail
+    151730f7-bd1c-4508-a427-54bdfc149502: Number # Number
+    169706de-44f8-4b4d-bdf5-550be0ac9f91: Website # Website
     209777db-293c-48b6-9897-1fe97b278510: Video # Video
+    252611a8-3807-4ee3-9bfc-50e114785354: 'Cell – Image' # Cell – Image
+    456637f0-72c6-4915-a557-dcd1daacff0c: Event # Event
+    590005d2-aa78-44d0-8c93-512b3859d701: 'Knowledge base categories' # Knowledge base categories
     685530fc-e1f1-4be1-813b-ebf9ac3aa108: SEO # SEO
-    724561c2-845a-427f-b005-e0c2a35e0112: 'Placeholder Image' # Placeholder Image
+    724561c2-845a-427f-b005-e0c2a35e0112: 'Placeholder image' # Placeholder image
     4750849d-9328-4d3e-956d-9d317da5e6eb: 'Page not found' # Page not found
-    6122281a-7d92-44b0-bef8-296775631068: 'Simple page (Title/Intro/SEO)' # Simple page (Title/Intro/SEO)
+    6122281a-7d92-44b0-bef8-296775631068: 'Simple page (title/intro/SEO)' # Simple page (title/intro/SEO)
+    6314099a-517e-4cad-a493-3ee63a125585: 'Number label' # Number label
+    15205848-f301-49cf-acd2-984e0a9963a4: 'Grid vertical alignment' # Grid vertical alignment
     36895330-a28e-477f-9327-bdbe66dabf99: 'Cookie policy' # Cookie policy
     72249346-bd02-4556-9736-1139ed941344: Quote # Quote
-    95920915-f806-4fbc-9c22-979ec9085fe8: 'Text + Video' # Text + Video
+    95920915-f806-4fbc-9c22-979ec9085fe8: 'Text + video' # Text + video
+    a0f89da6-d403-4d6c-b51e-1bc9a72eb486: Hero # Hero
     a5c5b738-ae52-4b69-a209-d515d2e7b71a: 'Public Schema' # Public Schema
+    a6db40fc-144d-4290-acb6-f9de91fb5679: 'Team members' # Team members
+    a6fe6d43-d8da-435f-940b-304b98c25eac: Link # Link
+    a9abb4e3-616a-4e4e-a5cd-9b43ff78e9f0: 'Calendar overview' # Calendar overview
+    a60ffb3a-bbf9-46f3-add4-078402eed1ef: 'Cell – Quote' # Cell – Quote
+    a99a20f9-dd43-4710-b917-717ef4b4b4b4: 'Cell – Form' # Cell – Form
+    a710d41f-6f32-4f51-a13d-b3251080a01f: 'Phone number' # Phone number
     a44287f8-d6ed-4f2c-8a63-0c1312ef236e: Image # Image
-    ac589bc4-75c7-4f97-b57b-61025fc0643f: 'Contact Form EN' # Contact Form EN
+    aae56788-61b3-4e56-93f3-e231a85e0cd9: Archived # Archived
+    ae23cdf8-634b-4074-aadc-3cd3eff09f71: Price # Price
     af69e9a2-96df-4fa9-8cc3-2728ec4fc632: 'Edit password' # Edit password
-    b1ca80f0-4eed-4f99-bebc-bca6c694cb00: 'Contact Form NL' # Contact Form NL
-    b4e0e49a-bcd4-4d67-80ad-09ea0d807bd8: 'CK Editor - Table' # CK Editor - Table
-    b5de6dcf-80e6-48e2-b846-0dab7f35c4c8: 'Intro Text' # Intro Text
+    b1fff718-d74b-43ba-a058-8cba93f6a032: 'Start time' # Start time
+    b4e0e49a-bcd4-4d67-80ad-09ea0d807bd8: 'CKEditor table' # CKEditor table
+    b5de6dcf-80e6-48e2-b846-0dab7f35c4c8: 'Intro text' # Intro text
+    b6e6c8b8-83cb-45ba-9bb6-83504fa029ef: Link # Link
     b6e7bafe-e8eb-4b12-b8e7-d81e1ba9d7c4: Site # Site
+    b7ae2b58-6268-4c03-b504-2e5a1038ce35: 'Event category' # Event category
     b13fc4bd-af47-4f5c-b349-05e9e24dfecc: 'Search results' # Search results
-    b58b47cd-c00d-4ef4-8246-c8c52949c561: 'Lightswitch (Default Off)' # Lightswitch (Default Off)
-    bbb6f7a2-b1e0-45d0-8a0d-805501952c5f: 'CK Editor - Extended without H3' # CK Editor - Extended without H3
-    bcf87482-b5f3-4be6-9a63-153f0458466b: 'Image Copyright' # Image Copyright
-    c09b8e44-9631-46c1-85d0-53b43a35c2c6: 'Plain Text (Not Translatable)' # Plain Text (Not Translatable)
-    c7f05fcd-6b9c-44dd-baee-f3e9cd0c47ac: 'News Category' # News Category
+    b24fc04d-b09a-4c5e-a3e8-abe55754cca1: 'Cell – Person' # Cell – Person
+    b58b47cd-c00d-4ef4-8246-c8c52949c561: 'Lightswitch (default off)' # Lightswitch (default off)
+    bafbfbff-4885-4841-85d4-9105c37effee: Links # Links
+    bbb6f7a2-b1e0-45d0-8a0d-805501952c5f: 'CKEditor extended without H3' # CKEditor extended without H3
+    bcf87482-b5f3-4be6-9a63-153f0458466b: 'Image copyright' # Image copyright
+    be76f337-3584-413e-84a4-71a56a44a9ae: 'Calendar entries' # Calendar entries
+    c09b8e44-9631-46c1-85d0-53b43a35c2c6: 'Plain text (not translatable)' # Plain text (not translatable)
+    c7f05fcd-6b9c-44dd-baee-f3e9cd0c47ac: 'News category' # News category
     c9d6819e-8ea5-4d16-91de-4c691d11b42d: New # New
+    c14f738c-8770-4c1f-ada7-6aa1f263c3b6: Organisation # Organisation
     c25b1e19-dca6-4ab5-a776-a043f6ee4c82: Login # Login
-    c372dc4c-2ba0-4569-89d6-b9e5d3641621: GTM-Head # GTM-Head
+    c35fafba-d153-47fa-9605-ea42c82ffa0e: 'Cell – Text' # Cell – Text
+    c372dc4c-2ba0-4569-89d6-b9e5d3641621: 'GTM head' # GTM head
     c2198cbb-f6e1-478a-ab4a-bbbaea43ce0e: 'Privacy policy' # Privacy policy
     c576870d-abd8-46aa-8fe5-cdd12c40dfa8: 'News items' # News items
     cd736fb3-c9b7-4ce1-88a8-da8b64249eb1: Images # Images
-    d3b383b6-5ad7-494f-bc13-c06a53a5e5e9: 'News Overview' # News Overview
+    cfe5d5e0-2574-4b27-990d-9d28b1232d7f: 'Related news' # Related news
+    d3b383b6-5ad7-494f-bc13-c06a53a5e5e9: 'News overview' # News overview
+    d6a259b4-8729-4444-a649-b9abdc15c9f0: 'Knowledge base category' # Knowledge base category
     d66ffcef-8ccc-4e89-9e36-bce49e0dd17a: Video # Video
+    d92e5aa7-4a67-4736-9944-e506cf30974a: 'Knowledge base entries' # Knowledge base entries
+    d133eb20-d0ab-4a03-a2f8-c701afe3d1d8: 'Fill up related events' # Fill up related events
+    d449dd78-c23f-4b8f-9977-f56757cffc91: 'Cell – Image gallery' # Cell – Image gallery
+    d536d5be-77e5-46c5-b593-cb2f95348c62: Person # Person
+    d955dbbf-31f5-4bf2-a490-50a098f881b9: 'Number pre label' # Number pre label
     d5601a1f-a33e-4c5a-b7af-1f29347149ca: 'Registration completed' # Registration completed
-    d86336d6-7efa-44f9-9a10-8619c79beeca: 'Text (+ Image)' # Text (+ Image)
+    d86336d6-7efa-44f9-9a10-8619c79beeca: 'Text (+ image)' # Text (+ image)
+    db5d52f3-dbe9-4030-bfe2-aab3966d6029: Partners # Partners
     dca2ac05-7833-41de-b7b4-a737c090575c: 'Confirm your account' # Confirm your account
-    e2f5eec1-592f-413d-ad26-6b2637e3ec8a: 'Title + Text' # Title + Text
+    df031e32-3392-48cb-98ae-9f0a71697c66: Columns # Columns
+    e2f5eec1-592f-413d-ad26-6b2637e3ec8a: 'Title + text' # Title + text
     e3bed4e1-82ae-45e8-908c-0a6669141b31: 'Search results' # Search results
     e57cf13b-f9cb-484a-8093-a897fa43eb68: EN # EN
+    e87f16c8-d210-44b0-82c7-245a599be1c2: 'Calendar overview' # Calendar overview
+    e9012d6f-0835-42b7-9287-e8c0610c42dc: Tester # Tester
     e48813cd-24dc-4b06-a97d-2a95520dcc24: Phone # Phone
-    ed516703-9411-446f-8ce9-d66e9c48839a: 'Hero Block' # Hero Block
     f2d8b097-d5ba-4224-9736-4dc41bd6580f: Contact # Contact
-    f2d33237-c7de-4590-9683-7efe6594ebbd: 'Custom Table' # Custom Table
+    f2d92118-cc76-4b8f-a24f-47d4a795faf4: 'Related news items' # Related news items
+    f3e84d6c-3621-447a-8680-6c6e9e78aaca: Partners # Partners
     f694fce1-48ca-4bfe-9fba-196195547a36: 'URL field' # URL field
+    f795da10-8db0-4173-b2f2-b479b849507f: 'Number description' # Number description
+    f833fd28-de09-4863-903a-546dec5db098: Person # Person
     f3211a4e-d5f8-4514-a372-c5b8cfc2c44a: Form # Form
-    f936530d-29a5-4460-9ccd-b586bfb25329: 'Call to actions' # Call to actions
-    fa6e0764-a31c-4304-a4d7-76bd3a679e3e: '503' # 503
+    f7242cbe-c3c1-47de-9473-3663c28d2b7e: 'Knowledge base overview' # Knowledge base overview
+    f5036827-2f12-4c47-8a20-6118776dfb23: 'Mobile order' # Mobile order
+    fa3e0fb2-a8bf-4430-b809-37bfdad157e8: 'Knowledge base overview' # Knowledge base overview
+    fa6e0764-a31c-4304-a4d7-76bd3a679e3e: 'System offline' # System offline
+    faa787e6-8720-4982-b1af-87eae889dfab: 'Related events' # Related events
+    fcb6c47e-3467-461b-9538-a3a9bc1cf954: 'Cell – Card' # Cell – Card
     fd2014b7-5bc0-49a9-ac30-e009081532f7: FR # FR
 plugins:
   _statik-cookie-banner:
@@ -464,6 +637,10 @@ plugins:
               - dateModified
               - uploader
               - usage
+  entry-anchors:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
   expanded-singles:
     edition: standard
     enabled: true
@@ -475,177 +652,123 @@ plugins:
     edition: standard
     enabled: true
     licenseKey: BKLCIL7UDF2C3YXIA1QK1UAR
-    schemaVersion: 3.4.12
+    schemaVersion: 4.0.121
     settings:
-      ajaxTimeout: '10'
+      ajaxTimeout: 10
       alertEmails: null
-      captchas:
-        __assoc__:
-          -
-            - recaptcha
-            -
-              __assoc__:
-                -
-                  - type
-                  - verbb\formie\integrations\captchas\Recaptcha
-                -
-                  - enabled
-                  - false
-                -
-                  - settings
-                  -
-                    __assoc__:
-                      -
-                        - handle
-                        - recaptcha
-                      -
-                        - secretKey
-                        - ''
-                      -
-                        - siteKey
-                        - ''
-                      -
-                        - type
-                        - v3
-                      -
-                        - size
-                        - normal
-                      -
-                        - theme
-                        - light
-                      -
-                        - badge
-                        - bottomright
-                      -
-                        - language
-                        - en
-                      -
-                        - minScore
-                        - '0.5'
-                      -
-                        - projectId
-                        - ''
-          -
-            - hcaptcha
-            -
-              __assoc__:
-                -
-                  - type
-                  - verbb\formie\integrations\captchas\Hcaptcha
-                -
-                  - enabled
-                  - false
-                -
-                  - settings
-                  -
-                    __assoc__:
-                      -
-                        - handle
-                        - hcaptcha
-                      -
-                        - secretKey
-                        - ''
-                      -
-                        - siteKey
-                        - ''
-                      -
-                        - size
-                        - normal
-                      -
-                        - theme
-                        - light
-                      -
-                        - language
-                        - en
-                      -
-                        - minScore
-                        - '0.5'
-          -
-            - duplicate
-            -
-              __assoc__:
-                -
-                  - type
-                  - verbb\formie\integrations\captchas\Duplicate
-                -
-                  - enabled
-                  - false
-                -
-                  - settings
-                  -
-                    __assoc__:
-                      -
-                        - handle
-                        - duplicate
-          -
-            - honeypot
-            -
-              __assoc__:
-                -
-                  - type
-                  - verbb\formie\integrations\captchas\Honeypot
-                -
-                  - enabled
-                  - true
-                -
-                  - settings
-                  -
-                    __assoc__:
-                      -
-                        - handle
-                        - honeypot
-          -
-            - javascript
-            -
-              __assoc__:
-                -
-                  - type
-                  - verbb\formie\integrations\captchas\Javascript
-                -
-                  - enabled
-                  - true
-                -
-                  - settings
-                  -
-                    __assoc__:
-                      -
-                        - handle
-                        - javascript
-                      -
-                        - minTime
-                        - ''
-      defaultDateDisplayType: ''
-      defaultDateTime: null
-      defaultDateValueOption: ''
+      alertEmailsUserGroup: null
+      allowHiddenFieldTemplates: true
+      allowHtmlFieldTemplateIncludes: true
+      allowHtmlFieldTwig: true
+      allowLegacySignatureImageUrls: true
+      allowMultiSelectDropdowns: true
+      allowPhoneCountrySelector: true
+      allowPublicVolumes: true
+      allowedSubmitMethods: both
+      anonymousFormBootstrapRateLimit: 30
+      anonymousFormRateWindowSeconds: 60
+      anonymousFormRefreshRateLimit: 120
+      compatibilityMode: true
+      completionQueryAllowlist:
+        - utm_source
+        - utm_medium
+        - utm_campaign
+        - utm_term
+        - utm_content
+      defaultCpSubmissionFieldConditions: follow
       defaultEmailTemplate: site
-      defaultFileUploadVolume: ''
+      defaultErrorMessagePosition: verbb\formie\positions\BelowInput
+      defaultExportFolder: '@storage/formie-export'
+      defaultFormStencil: ''
       defaultFormTemplate: statik
       defaultInstructionsPosition: verbb\formie\positions\AboveInput
       defaultLabelPosition: verbb\formie\positions\AboveInput
       defaultPage: forms
-      enableCsrfValidationForGuests: '1'
-      enableGatsbyCompatibility: false
-      enableUnloadWarning: '1'
-      maxIncompleteSubmissionAge: '30'
+      deliveryEvidenceRetentionDays: 30
+      emptyValuePlaceholder: 'No response.'
+      enableBackSubmission: true
+      enableCsrfValidationForGuests: true
+      enableLargeFieldStorage: false
+      enableMultiPageForms: true
+      enableUnloadWarning: true
+      encryptionKey: null
+      errorAriaLive: polite
+      fieldDefaults:
+        __assoc__:
+          -
+            - verbb\formie\fields\Date
+            -
+              __assoc__:
+                -
+                  - defaultOption
+                  - ''
+      filterIntegrationMapping: true
+      includeDraftElementUsage: false
+      includeFlatpickrCss: true
+      includeRevisionElementUsage: false
+      integrationAlertEmails: null
+      integrationAlertEmailsUserGroup: null
+      integrationApiErrorHandling:
+        -
+          __assoc__:
+            -
+              - severity
+              - rate_limited
+            -
+              - action
+              - logWarning
+        -
+          __assoc__:
+            -
+              - severity
+              - rejected
+            -
+              - action
+              - logWarning
+        -
+          __assoc__:
+            -
+              - severity
+              - failure
+            -
+              - action
+              - failQueue
+      maxEmailAttachmentSizeMb: 15
+      maxIncompleteSubmissionAge: 30
       maxSentNotificationsAge: 30
+      maxStagedUploadBytes: 67108864
+      maxStagedUploadFiles: 50
+      outputConsoleMessages: true
+      paymentWebhookProxyUrl: null
       pdfPaperOrientation: portrait
       pdfPaperSize: letter
+      plainTextHtmlSanitizationMode: preserve
       pluginName: Formie
-      saveSpam: true
+      queuePriority: null
+      redirectUri: null
+      reportAsyncExportRowThreshold: 1000
+      reportExportSingleUseDownload: true
+      reportInteractiveExportExpiryHours: 72
+      reportScheduledExportExpiryHours: 48
+      reportTablePageSize: 100
+      requireHtmlPurification: false
+      saveResumeTokenTtlDays: 14
       sendEmailAlerts: false
+      sendIntegrationAlerts: false
       sentNotifications: true
-      spamBehaviour: showSuccess
-      spamBehaviourMessage: ''
-      spamEmailNotifications: false
-      spamKeywords: ''
-      spamLimit: 500
-      useQueueForIntegrations: ''
-      useQueueForNotifications: ''
-  hyper:
+      setOnlyCurrentPagePayload: false
+      staticCacheRefreshOnLoad: false
+      submissionSidebarFormOrder: dateCreatedDesc
+      submissionStateRetentionDays: 30
+      submissionsBehaviour: all
+      useCssLayers: false
+      useQueueForIntegrations: false
+      useQueueForNotifications: false
+      validateCustomTemplates: true
+  headings-checker:
     edition: standard
     enabled: true
-    licenseKey: INWFMESWVTYQKZDMDMHZVCTR
-    schemaVersion: 1.0.0
+    schemaVersion: 1.3.0
   image-resizer:
     edition: standard
     enabled: true
@@ -653,7 +776,17 @@ plugins:
   knock-knock:
     edition: standard
     enabled: true
-    schemaVersion: 1.1.1
+    schemaVersion: 1.2.0
+    settings:
+      activityRetention: ''
+      checkInvalidLogins: false
+      invalidLoginWindowDuration: '3600'
+      lockoutDuration: ''
+      maxInvalidLogins: 10
+  link-checker:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.4.0
   markerio:
     edition: standard
     enabled: true
@@ -676,20 +809,10 @@ plugins:
     settings:
       anyoneCanAdd: ''
       pluginLabel: Navigations
-  obfuscator:
-    edition: standard
-    enabled: true
-    schemaVersion: 1.0.0
   password-policy:
     edition: standard
     enabled: true
     schemaVersion: 1.0.0
-  position-fieldtype:
-    edition: standard
-    enabled: true
-    licenseKey: null
-    schemaVersion: 1.0.0
-    settings: null
   postmark:
     edition: standard
     enabled: true
@@ -699,16 +822,16 @@ plugins:
     enabled: true
     licenseKey: KTC209G3IHXK1RK7XB58BX5W
     schemaVersion: 4.0.0
-  tablemaker:
-    edition: standard
-    enabled: true
-    schemaVersion: 3.0.0
   translate:
     edition: standard
     enabled: true
     licenseKey: null
-    schemaVersion: 1.0.0
+    schemaVersion: 1.1.0
     settings: null
+  trinity:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.1.0
   video-parser:
     edition: standard
     enabled: true
@@ -717,14 +840,10 @@ plugins:
     edition: standard
     enabled: true
     schemaVersion: 1.0.0
-  width-fieldtype:
-    edition: standard
-    enabled: true
-    schemaVersion: 1.0.0
 system:
   edition: pro
   live: true
   name: $SYSTEM_NAME
   retryDuration: null
-  schemaVersion: 5.10.0.0
+  schemaVersion: 5.12.0.2
   timeZone: Europe/Brussels

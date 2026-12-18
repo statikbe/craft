@@ -95,7 +95,7 @@ class LanguageService extends Component
             $availableLanguages[$language[0]] = (int) $site->id;
         }
 
-        // INFO: Ordered by q-weight; empty when the client sends no Accept-Language header (bots, uptime monitors)
+        // INFO: Bots and monitoring often send no Accept-Language header; Yii parses it (sorted by q) and returns [] then
         $acceptedLanguages = Craft::$app->getRequest()->getAcceptableLanguages();
         if (!$acceptedLanguages) {
             return;

@@ -1,0 +1,82 @@
+{# A copy: setTransform() below changes the asset (and its width and height), which would change the same image elsewhere on the page #}
+{% set image = clone(image) %}
+{% set generateAvif = options.generateAvif ?? true %}
+{% set avifQuality = options.avifQuality ?? 75 %}
+{% set imageQuality = options.imageQuality ?? 80 %}
+{% set srcsetSizes = options.srcsetSizes ?? ['480w', '660w', '820w', '1200w'] %}
+{% set sizes = options.sizes ?? "100vw" %}
+{% set aspectRatio = options.aspectRatio ?? "" %}
+{% set applyAspectRatio = options.applyAspectRatio ?? true %}
+{% set aspectRatioOptions = {} %}
+{% set pictureClass = options.pictureClass ?? "" %}
+{% set imageClass = options.imageClass ?? "" %}
+{% set imageStyle = options.imageStyle ?? "" %}
+{% set showPreview = options.showPreview ?? true %}
+{% set density = options.density ?? 2 %}
+{% set mode = options.mode ?? 'crop' %}
+{% set id = options.id ?? null %}
+{% set alt = options.alt ?? null %}
+{# 'eager' (with fetchPriority 'high') for an image at the top of the page, e.g. the hero: the largest image a visitor sees first #}
+{% set loading = options.loading ?? 'lazy' %}
+{% set fetchPriority = options.fetchPriority ?? null %}
+{% if aspectRatio and 'x' not in srcsetSizes|last %}
+    {% set aspectRatioParts = aspectRatio|split('/') %}
+    {% set largestWidth = srcsetSizes|last|trim('w') %}
+    {% set aspectRatioOptions = {width: largestWidth, height: (largestWidth / aspectRatioParts[0]) * aspectRatioParts[1]} %}
+{% endif %}
+
+{% if showPreview %}
+    {% if image.width > image.height %}
+        {% set previewWidth = 120 %}
+        {% set previewHeight = ((image.height / image.width) * 120)|round(0, 'floor') %}
+    {% else %}
+        {% set previewHeight = 120 %}
+        {% set previewWidth = ((image.width / image.height) * 120)|round(0, 'floor') %}
+    {% endif %}
+{% endif %}
+
+{% if density > 1 and 'x' not in srcsetSizes|last %}
+    {% for i in 2..density %}
+        {% set srcsetSizes = srcsetSizes | merge( srcsetSizes | map( s => (s|trim('w') * i) ~ 'w' ) ) %}
+    {% endfor %}
+{% endif %}
+
+
+{% set extension = image.extension %}
+
+{% if extension != 'svg' and extension != 'gif' %}
+    {# The transform indexes of everything below in one query, for this image and the other images of its query (a gallery,
+       a card grid): those skip the query when they're rendered with the same options (ImageExtension::preloadTransforms()) #}
+    {% do preload_image_transforms(image, options) %}
+
+    <picture class="{% if pictureClass|length %}{{pictureClass}}{% else %}w-full block bg-cover bg-center{% endif %}  {% if showPreview and extension != "png" %}relative isolate bg-cover before:block before:absolute before:inset-0 before:backdrop-blur-2xl before:-z-10{% endif %}" 
+            style="{% if aspectRatio and applyAspectRatio %}aspect-ratio: {{ aspectRatio }};{% endif %}{% if showPreview and extension != "png" %} background-image: url('{{ image.getUrl( { width: previewWidth, height: previewHeight, mode: 'crop' } ) }}'); background-position: {% for focalPoint in image.getFocalPoint() %} {{ focalPoint * 100 }}% {% endfor %};{% endif %}">
+        {% if craft.app.images.getSupportsAvif() and generateAvif %}
+            {% set avif = clone(image) %}
+            {% do avif.setTransform({ format: 'avif', quality: avifQuality, mode: mode }|merge(aspectRatioOptions)) %}
+            {{ tag('source', {
+                srcset: avif.getSrcset( srcsetSizes ),
+                sizes: sizes,
+                type: "image/avif"
+            }) }}
+        {% endif %}
+        {% do image.setTransform({ quality: imageQuality, mode: mode }|merge(aspectRatioOptions)) %}
+        {{ tag('img', {
+            src: image.url,
+            width: image.width,
+            height: image.height,
+            srcset: image.getSrcset( srcsetSizes ),
+            sizes: sizes,
+            id: id,
+            alt: alt ?? image.alt ?? "",
+            class: (imageClass|length ? imageClass : "w-full block") ~ (aspectRatio|length ? " object-cover object-center " : ""),
+            style: aspectRatio|length and applyAspectRatio ? "aspect-ratio: " ~ aspectRatio ~ ";" : imageStyle,
+            loading: loading,
+            fetchpriority: fetchPriority,
+        }) }}
+    </picture>
+{% else %}
+    <picture class="{% if pictureClass|length %}{{pictureClass}}{% else %}w-full block{% endif %}" style="{% if aspectRatio and applyAspectRatio %}aspect-ratio: {{ aspectRatio }};{% endif %}">
+        <img src="{{image.url}}" alt="{{alt ?? image.alt ?? ""}}" class="{% if imageClass|length %}{{imageClass}}{% else %}w-full block  {% if aspectRatio and mode != 'letterbox' %}object-cover object-center{% endif %}{% if mode == 'letterbox' %}object-fit object-center{% endif %}{% endif %}" style="{% if aspectRatio %}aspect-ratio: {{ aspectRatio }};{% endif %}" loading="{{ loading }}"{% if fetchPriority %} fetchpriority="{{ fetchPriority }}"{% endif %}/>
+    </picture>
+{% endif %}

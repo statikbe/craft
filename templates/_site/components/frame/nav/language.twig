@@ -1,0 +1,57 @@
+{% set isHome = entry.section.handle == 'home' %}
+{% set currentLanguage = currentSite.language %}
+{% set currentLocale = currentLanguage|split('-')  %}
+{% set group = craft.app.getSites().getGroupById(currentSite.groupId) %}
+{% set variant = variant ?? 'dropdown' %}
+
+{% if entry is defined %}
+	{# The entry on every site of the group in one query, by site ID #}
+	{% set localeEntries = craft.entries.id(entry.id).siteId(group.getSites()|map(site => site.id)).collect().keyBy('siteId') %}
+	{% if currentLocale %}
+		{% if (variant == 'dropdown') %}
+			<button type="button"
+					id="langSwitchTrigger"
+					class="flex items-center gap-1 hover-nounderline text-sm font-semibold dropdown-trigger--icon-animation text-black"
+			>
+				{{ currentLocale[0]|upper }}
+				{{ icon('chevron-down', { class: 'w-[1lh] h-[1lh]' }) }}
+			</button>
+
+			<ul data-dropdown
+				data-dropdown-trigger="langSwitchTrigger"
+				data-dropdown-portal="body"
+				class="absolute hidden z-100 bg-light text-black shadow rounded-sm  open:block"
+			>
+				{% for site in group.getSites() %}
+					{% set localeEntry = localeEntries.get(site.id) %}
+					{% if localeEntry.siteId is defined and localeEntry.siteId != currentSite.id %}
+						{% set locale = localeEntry.site.language|split('-')  %}
+						<li class="first:[&_a]:pt-4 last:[&_a]:pb-4">
+							<a class="hover:underline block px-4 py-2 leading-none text-sm" href="{{ url(localeEntry.url, { 'lang': localeEntry.site.handle }) }}">{{ locale[0]|upper }}</a>
+						</li>
+					{% endif %}
+				{% endfor %}
+			</ul>
+		{% else %}
+			{# variant == 'row' #}
+			<ul class="flex gap-2 text-sm">
+				{% for site in group.getSites() %}
+					{% set localeEntry = localeEntries.get(site.id) %}
+					{% if localeEntry.siteId is defined and localeEntry.siteId != currentSite.id %}
+						{% set locale = localeEntry.site.language|split('-')  %}
+						<li>
+							<a class="hover-nounderline" href="{{ url(localeEntry.url, { 'lang': localeEntry.site.handle }) }}">{{ locale[0]|upper }}</a>
+						</li>
+					{% else %}
+						{% if localeEntry %}
+							{% set locale = localeEntry.site.language|split('-')  %}
+							<li class="active">
+								<a class="font-bold" href="{{currentSite.baseUrl}}">{{ locale[0]|upper }}</a>
+							</li>
+						{% endif %}
+					{% endif %}
+				{% endfor %}
+			</ul>
+		{% endif %}
+	{% endif %}
+{% endif %}

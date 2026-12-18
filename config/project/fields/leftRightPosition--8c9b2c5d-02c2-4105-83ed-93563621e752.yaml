@@ -1,0 +1,42 @@
+columnSuffix: null
+handle: leftRightPosition
+instructions: null
+name: 'Position left/right'
+searchable: false
+settings:
+  customOptions: false
+  iconsOnly: true
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Left
+        -
+          - value
+          - left
+        -
+          - icon
+          - 'custom:position-left'
+        -
+          - default
+          - true
+    -
+      __assoc__:
+        -
+          - label
+          - Right
+        -
+          - value
+          - right
+        -
+          - icon
+          - 'custom:position-right'
+        -
+          - default
+          - false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\ButtonGroup
+warning: null

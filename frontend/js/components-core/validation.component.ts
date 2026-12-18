@@ -42,7 +42,9 @@ export default class ValidationComponent {
   }
 
   private async getLang() {
-    this.lang = await import(`../i18n/s-validation-${this.siteLang}.json`);
+    this.lang = await import(`../i18n/s-validation-${this.siteLang}.json`).catch(
+      () => import('../i18n/s-validation-en.json'),
+    );
   }
 
   public checkValidation(e: Event) {
@@ -234,15 +236,9 @@ class FormValidation {
             scrolled = true;
             const elementWrapper = element.closest(`[data-validate-wrapper]`) as HTMLObjectElement;
             if (elementWrapper) {
-              window.scrollTo({
-                top: elementWrapper.offsetTop - 100,
-                behavior: 'smooth',
-              });
+              elementWrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
             } else {
-              window.scrollTo({
-                top: (element as HTMLObjectElement).parentElement.offsetTop - 100,
-                behavior: 'smooth',
-              });
+              (element as HTMLObjectElement).parentElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
           }
         }

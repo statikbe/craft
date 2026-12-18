@@ -1,0 +1,23 @@
+/* De Heidestappers: the base install's styling with the demo theme on top (see vite.config.mjs and README.md).
+   theme.css is a full copy of the theme tokens, so changes to the base install's tokens don't change the demo; tokens that
+   are added to the base install later get their value from there. */
+@import '../../../frontend/css/site/main.css';
+@import './theme.css' layer(base);
+@import './fonts.css' layer(base);
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* No "Built with love by Statik" in the footer of a walking club */
+.footer__credit {
+  display: none;
+}

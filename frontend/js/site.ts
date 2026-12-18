@@ -61,6 +61,10 @@ const components = [
     selector: '[data-dropdown]',
   },
   {
+    name: 'email',
+    selector: '[data-mailto], [data-email]',
+  },
+  {
     name: 'filter',
     selector: '[data-filter]',
   },
@@ -70,7 +74,7 @@ const components = [
   },
   {
     name: 'formie',
-    selector: '.fui-form',
+    selector: '[data-formie-form]',
   },
   {
     name: 'formOptionalBlocks',

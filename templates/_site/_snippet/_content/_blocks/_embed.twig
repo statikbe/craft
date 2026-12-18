@@ -1,5 +1,0 @@
-{% if block.embed|length %}
-	{% if block.embed matches '(src="https:)' %}
-		{{ block.embed|raw }}
-	{% endif %}
-{% endif %}

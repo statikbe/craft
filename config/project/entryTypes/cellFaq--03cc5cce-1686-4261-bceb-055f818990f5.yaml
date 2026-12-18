@@ -1,0 +1,96 @@
+allowLineBreaksInTitles: false
+color: sky
+description: null
+fieldLayouts:
+  6aa1dd63-bb58-46d8-b9d4-4faf2c49e37a:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 838aabf9-a30e-4616-ad7c-b89fe15d7cae # Title (anchor)
+            handle: null
+            instructions: null
+            label: Title
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c005849b-1e90-4b5f-b1a9-73d6460014e8
+            userCondition: null
+            warning: null
+            width: 75
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 78e118aa-917a-44df-977e-7eb1c9b7709a # Lightswitch (default on)
+            handle: showTitle
+            instructions: 'Off: only screen readers read the title. It still has to describe the content below.'
+            label: 'Show title'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: f7e766f1-c410-4f39-9dbb-59f11f734712
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-10-07T16:04:24+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 0ae7aca0-8626-4182-9eec-e9aed42c8f8f # Title + text
+            handle: faqBlock
+            instructions: null
+            label: 'FAQ items'
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b31225f1-d3b7-4b62-a58b-e5843918b1bd
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 98e31288-dd51-4007-909a-f0dab38d1346
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-10-07T16:04:24+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f5036827-2f12-4c47-8a20-6118776dfb23 # Mobile order
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ffbb79b4-3915-479b-969a-aeba61e69bdb
+            userCondition: null
+            warning: null
+            width: 100
+        name: Mobile
+        uid: b52fc014-1e2d-4809-be0e-acf7a45e36dd
+        userCondition: null
+    thumbFieldKey: null
+handle: cellFaq
+hasTitleField: false
+icon: circle-question
+name: 'Cell – FAQ'
+showSlugField: false
+showStatusField: false
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: "{%set m=object.mobileOrder.value%}{%set q=object.faqBlock.all()%}{{'{n, plural, =1{# question} other{# questions} }'|t('site',{n:q|length})}}{{q?': '~((q|first).blockTitle??'')|truncate(50)}}{{m?' · '~'#{n} on mobile'|t('site',{n:m})}}"

@@ -1,0 +1,57 @@
+# Vimeo links (English final videos, folder "Craft Course 2026 (English)", unlisted)
+
+- 1.1 Welcome: how this series works and where to find help: https://vimeo.com/1255852683/021c17338f
+- 1.2 Logging in and finding your way in the control panel: https://vimeo.com/1251229344/447e6062e6
+- 1.3 Finding content: sections, search and the pencil: https://vimeo.com/1251229507/fb6b23156a
+- 2.1 Creating a new page: https://vimeo.com/1251229515/3c27ebe5c6
+- 2.2 Filling in the page header: title, image, intro and links: https://vimeo.com/1251229525/2fcc919ac4
+- 2.3 Seeing your work as you go: Preview and View: https://vimeo.com/1251229532/18f0f2fe62
+- 2.4 Saving, and what autosave does and doesn't do: https://vimeo.com/1251229545/0c3555b474
+- 2.5 Changing the slug: https://vimeo.com/1251229555/8ff1471f71
+- 2.6 Putting a page under another page: https://vimeo.com/1251229566/a8ec843625
+- 3.1 Formatting text: https://vimeo.com/1251229579/1ebcb8c723
+- 3.2 Using subheadings: the heading structure: https://vimeo.com/1251229589/b4f8c27189
+- 3.3 Adding a button or link: https://vimeo.com/1251229846/d1ac42cc1e
+- 3.4 Writing good link texts: https://vimeo.com/1251229854/d090fc5c8a
+- 3.5 Linking to a block with anchors: https://vimeo.com/1251229859/70a5354e5e
+- 3.6 Finding broken links: https://vimeo.com/1251229869/59e91ad935
+- 4.1 Rows and columns: the idea: https://vimeo.com/1251229880/4f355c5496
+- 4.2 Adding a row and picking a layout: https://vimeo.com/1251229887/8c88939014
+- 4.3 Setting up rows: https://vimeo.com/1251229894/d018c381a0
+- 4.4 Managing rows and columns: https://vimeo.com/1251229899/2350808a3b
+- 4.5 Copying to another page: https://vimeo.com/1251229906/3018292778
+- 4.6 Text and image: https://vimeo.com/1251229914/8e5c16e6f7
+- 4.7 Standing out: call to action, quote and numbers: https://vimeo.com/1251229925/016c43dfe8
+- 4.8 Pointing to other pages: overview and card: https://vimeo.com/1251229991/bcef5e5d4a
+- 4.9 Image gallery and video: https://vimeo.com/1251229996/a466d30ea5
+- 4.10 Table and FAQ: https://vimeo.com/1251230005/6beb8b6837
+- 4.11 Form and embed: https://vimeo.com/1251230011/e64b35327b
+- 4.12 Showing people: person, team and partners: https://vimeo.com/1251230017/333cb6abab
+- 5.1 Uploading files and organizing them in folders: https://vimeo.com/1251230020/2cbc9982ee
+- 5.2 Which image to upload, and what the site does with it: https://vimeo.com/1251230030/951e5e6e2d
+- 5.3 Alt text, caption and copyright: https://vimeo.com/1251230035/2918577142
+- 5.4 Focal point and editing an image: https://vimeo.com/1251230046/853f20861d
+- 5.5 Offering a PDF or other file: https://vimeo.com/1251230049/76d5be14ed
+- 6.1 Live, disabled and scheduled: https://vimeo.com/1251230057/cc5b443116
+- 6.2 Working with a draft: https://vimeo.com/1251230150/f6f0f697b7
+- 6.3 Sharing a preview link with someone without an account: https://vimeo.com/1251230158/7fb9c02d8c
+- 6.4 Undoing things: revisions and the trash: https://vimeo.com/1251230165/aaf944d92f
+- 6.5 Working on the site with several people: https://vimeo.com/1251230173/12d86a5545
+- 7.1 Choosing how your page appears as a card: https://vimeo.com/1251230182/518c9b50da
+- 7.2 The SEO tab: title, description and sharing on social media: https://vimeo.com/1251230190/5e74f19981
+- 7.3 Adding keywords for the site's search: https://vimeo.com/1251230208/d6e429d575
+- 8.1 Editing the menus: https://vimeo.com/1251230216/68f0dc579a
+- 8.2 Editing fixed texts: https://vimeo.com/1251230225/9136911194
+- 8.3 General content in one place: https://vimeo.com/1251230233/0275b84dab
+- 8.4 The fixed pages: https://vimeo.com/1251230240/7cc99dec09
+- 8.5 Managing categories: https://vimeo.com/1251230246/a800d724be
+- 9.1 Posting a news item: https://vimeo.com/1251230318/435ae7d0d8
+- 9.2 Adding an event to the calendar: https://vimeo.com/1251230331/39271f8c27
+- 10.1 Editing a form and choosing who gets an email: https://vimeo.com/1251230339/236f132024
+- 10.2 Viewing and exporting submissions, and spam: https://vimeo.com/1251230344/9d4980e461
+- 11.1 Giving a colleague access: https://vimeo.com/1251230355/eba9eedaee
+- 11.2 Managing an account: https://vimeo.com/1251230365/69768776f4
+- 12.1 Translating a page: https://vimeo.com/1251230371/6eca9c2e11
+- 12.2 Copying new content to the other language: https://vimeo.com/1251230379/2281402821
+- 13.1 Following up 404s and making redirects: https://vimeo.com/1251230385/1b71c6193f
+- 13.2 The required pages: https://vimeo.com/1251230389/eaa9736e25

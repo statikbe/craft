@@ -19,10 +19,11 @@ set('cachetool_args', '--web --web-path=./web --web-url=https://{{http_host}}');
 set('shared_files', [
     '.env'
 ]);
+// translations/ isn't shared: its files come from git (the defaults); what editors change is stored in the database (Translate
+// plugin, storeInDatabase in config/translate.php)
 set('shared_dirs', [
     'storage',
     'public/files',
-    'translations',
 ]);
 // Writable dirs by web server
 set('writable_dirs', [
@@ -67,6 +68,21 @@ set('rsync', [
 // Hosts
 import('hosts.yml');
 
+// Testing server for the Rectangle branch (.github/workflows/deploy-rectangle.yml): the server details come from the GitHub
+// environment "rectangle" as environment variables, so they aren't in the repository. Staging .htaccess and robots.txt.
+if (getenv('DEPLOY_HOST')) {
+    host('rectangle')
+        ->set('stage', 'testing')
+        ->setHostname(getenv('DEPLOY_HOST'))
+        ->setPort((int)(getenv('DEPLOY_PORT') ?: 22))
+        ->setRemoteUser(getenv('DEPLOY_USER'))
+        ->set('http_user', getenv('DEPLOY_USER'))
+        ->setDeployPath(getenv('DEPLOY_PATH'))
+        ->set('http_host', getenv('DEPLOY_HTTP_HOST'))
+        ->set('htaccess_file', 'htaccess-staging')
+        ->set('robots_file', 'robots-staging');
+}
+
 desc('Copy the correct .htaccess file for the given stage');
 task('statik:copy_htaccess', function () {
     $htaccessFile = get('htaccess_file');
@@ -93,6 +109,19 @@ task('craft:up', function () {
     run('{{release_path}}/craft up');
 })->once();
 
+desc('Import the translations editors changed in the old shared translations folder, once');
+task('statik:import_translations', function () {
+    // Projects from before the translations moved into git had a shared translations/ folder with the editors' changes in it:
+    // values that differ from the files in git become overrides in the database. The folder is kept as a backup.
+    if (test('[ -d {{deploy_path}}/shared/translations ] && [ ! -f {{deploy_path}}/shared/translations/.imported ]')) {
+        // An absolute path: deploy_path can start with ~, which the shell doesn't expand after --from=
+        run('cd {{deploy_path}}/shared/translations && {{release_path}}/craft translate/overrides/import-files --from="$(pwd)"');
+        // Keys of the old folder that nothing uses any more
+        run('{{release_path}}/craft translate/overrides/prune');
+        run('touch {{deploy_path}}/shared/translations/.imported');
+    }
+})->once();
+
 desc('Cache clear');
 task('craft:clear_caches', function () {
     run('{{release_path}}/craft clear-caches/all');
@@ -108,8 +137,6 @@ task('statik:symlink', function () {
     onlyOnProduction(function () {
         run('if [ ! -L "/data/sites/web/[PROJECT_CODE_HERE]livestatikbe/www" ]; then ln -s subsites/[PROJECT_CODE_HERE].live.statik.be/current/public /data/sites/web/[PROJECT_CODE_HERE]livestatikbe/www; fi');
     });
-
-    run('{{release_path}}/craft statik/setup/install-translation-files');
 })->once();
 
 desc('Reload PHP-FPM');
@@ -149,6 +176,7 @@ task('deploy', [
     'deploy:prepare',
     'craft:set_permissions',
     'craft:up',
+    'statik:import_translations',
     'craft:clear_caches',
     'statik:copy_htaccess',
     'statik:copy_robots',

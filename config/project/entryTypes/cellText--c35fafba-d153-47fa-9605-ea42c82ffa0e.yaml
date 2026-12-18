@@ -1,0 +1,120 @@
+allowLineBreaksInTitles: false
+color: sky
+description: null
+fieldLayouts:
+  86c388ab-0110-41c1-adbe-20fd2dc2af90:
+    cardThumbAlignment: end
+    cardView:
+      - 'layoutElement:8db7534c-8bd4-420d-8cdd-eb8820561d03'
+      - link
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-10-07T16:03:27+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 838aabf9-a30e-4616-ad7c-b89fe15d7cae # Title (anchor)
+            handle: null
+            instructions: null
+            label: Title
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c1997073-bdf9-4c1f-a4ac-7640b5f1424d
+            userCondition: null
+            warning: null
+            width: 75
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 78e118aa-917a-44df-977e-7eb1c9b7709a # Lightswitch (default on)
+            handle: showTitle
+            instructions: 'Off: only screen readers read the title. It still has to describe the content below.'
+            label: 'Show title'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c3c92af2-77bc-4a50-b9a0-3f3f380b6ea0
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-10-07T16:03:27+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 1ea43556-c1c6-4ae7-9c49-48498a82f797 # CKEditor extended
+            handle: text
+            instructions: null
+            label: Text
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8db7534c-8bd4-420d-8cdd-eb8820561d03
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-10-14T14:37:10+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: bafbfbff-4885-4841-85d4-9105c37effee # Links
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 2f68fabc-38f2-4fdb-91cb-ded84010c431
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: b77f0bf6-0dc6-43e8-8c4a-a50c3fd1a9b9
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-10-07T16:03:27+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f5036827-2f12-4c47-8a20-6118776dfb23 # Mobile order
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 752e6ee5-92a2-4b9c-bc52-4a0833a66b5b
+            userCondition: null
+            warning: null
+            width: 100
+        name: Mobile
+        uid: 29058968-9bb9-4080-a16a-35a22db9ed5b
+        userCondition: null
+    thumbFieldKey: null
+handle: cellText
+hasTitleField: false
+icon: paragraph
+name: 'Cell – Text'
+showSlugField: false
+showStatusField: false
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: "{% set m = object.mobileOrder.value %}{{ object.blockTitle ?: (object.text ?? '')|striptags|trim|truncate(60) }}{{ m ? ' · ' ~ '#{n} on mobile'|t('site', {n: m}) }}"

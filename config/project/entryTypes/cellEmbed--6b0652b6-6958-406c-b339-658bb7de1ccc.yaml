@@ -1,0 +1,73 @@
+allowLineBreaksInTitles: false
+color: sky
+description: null
+fieldLayouts:
+  75a5eaf0-5e4e-4a95-8c51-5778818897a7:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-10-07T16:04:30+00:00'
+            dismissible: false
+            elementCondition: null
+            style: tip
+            tip: "For safe use, we only allow embeds with an https link; other embeds aren't shown. More on how to use this block in [our embed article](https://www.help.statik.be/embed)."
+            type: craft\fieldlayoutelements\Tip
+            uid: d30a63e0-48d1-464e-acc2-9fd2c7165bc7
+            userCondition: null
+          -
+            dateAdded: '2026-10-07T16:04:30+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 640b2fe5-663c-4a9a-9189-57771af174b0 # Embed
+            handle: null
+            instructions: null
+            label: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: f9348e23-7c4f-472a-bd83-b65151c7e316
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: ce3f87ed-654a-4863-908d-1fec57a0d1ff
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-10-07T16:04:30+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f5036827-2f12-4c47-8a20-6118776dfb23 # Mobile order
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8d32b063-0909-4df9-a9f3-a7a7aba90656
+            userCondition: null
+            warning: null
+            width: 100
+        name: Mobile
+        uid: 9d15d866-2aba-4fab-ba65-011253369f80
+        userCondition: null
+    thumbFieldKey: null
+handle: cellEmbed
+hasTitleField: false
+icon: code
+name: 'Cell – Embed'
+showSlugField: false
+showStatusField: false
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: "{% set m = object.mobileOrder.value %}{{ (object.embed ?? '') matches '/src=\"https?:\\\\/\\\\//' ? object.embed|replace('/^.*?src=\"https?:\\\\/\\\\/([^\\\\/\"]+).*$/s', '$1') : 'Embed'|t('site') }}{{ m ? ' · ' ~ '#{n} on mobile'|t('site', {n: m}) }}"

@@ -1,0 +1,80 @@
+allowLineBreaksInTitles: false
+color: sky
+description: null
+fieldLayouts:
+  c6f31cc3-12b3-4d6f-9a54-d881d2d542bb:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-10-07T16:03:38+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: a44287f8-d6ed-4f2c-8a63-0c1312ef236e # Image
+            handle: null
+            instructions: null
+            label: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 2710152c-60b2-4e0b-a982-4250def4c04b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-10-07T16:03:38+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 9084b802-1468-4763-a867-2e4b1ebd3f09 # Show larger version in popup
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 12a22c65-affc-4684-9fa5-ffd363c1bd6f
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: a557581c-be98-4f2c-90c6-8de12091a4e3
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-10-07T16:03:38+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f5036827-2f12-4c47-8a20-6118776dfb23 # Mobile order
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 65445641-39b8-4f45-b95e-641b9b9ce7a6
+            userCondition: null
+            warning: null
+            width: 100
+        name: Mobile
+        uid: 872557bb-3d43-4d26-a02b-9dd4b717b221
+        userCondition: null
+    thumbFieldKey: 'layoutElement:2710152c-60b2-4e0b-a982-4250def4c04b'
+handle: cellImage
+hasTitleField: false
+icon: image
+name: 'Cell – Image'
+showSlugField: false
+showStatusField: false
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: "{% set m = object.mobileOrder.value %}{{ object.image.one().title ?? '' }}{{ m ? ' · ' ~ '#{n} on mobile'|t('site', {n: m}) }}"

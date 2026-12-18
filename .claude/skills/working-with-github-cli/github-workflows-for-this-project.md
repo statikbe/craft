@@ -66,28 +66,40 @@ gh pr review 456 --request-changes --body "Please update X"
 **What it runs**:
 - Reusable workflow from `statikbe/.github`
 - Job: `ecs` (Easy Coding Standard — PHP code style)
-- PHP 8.2, Craft 4 context (note: may need updating to match PHP 8.4 / Craft 5)
+- PHP 8.4, Craft 5
 
 **Concurrency**: Grouped by ref, cancels in-progress runs on same branch.
 
 ## Deployment
 
-**Staging** (`.github/workflows/staging.yml`):
-- Triggers on push to `develop`
-- Deploys via SFTP
+| Workflow | Runs on | What it does |
+| --- | --- | --- |
+| `staging.yml` | push to `develop` | Builds the frontend, uploads everything via SFTP, then runs `composer install` and `craft up` on the server |
+| `main.yml` | push to `master` | The same for production |
+| `demo.yml` | push to `demo` | Deploys the demo site |
+| `deploy-rectangle.yml` | push to `Rectangle` | Deploys the testing site with Deployer. Temporary: remove it when `Rectangle` is merged |
 
-**Production** (`.github/workflows/main.yml`):
-- Triggers on push to `master`
-- Deploys via SFTP
+The SFTP deploy deletes files on the server that aren't in the repo, except `.env`, `vendor`, `storage/`, uploads and generated images.
+
+## Other Workflows
+
+| Workflow | Runs on | What it does |
+| --- | --- | --- |
+| `docs.yml` | push to `develop` or `master` | Builds the VitePress docs (`docs/`) and publishes them on GitHub Pages |
+| `clint-update-index.yml` | PRs and pushes that touch `clint/updates/`, `clint/src/`, `clint/package.json` or `frontend/.clint-applied` | Validates the Clint update folders |
+| `clint-publish-updates.yml` | push to `develop` that touches `clint/updates/` or `frontend/` | Publishes the updates to the `clint-updates` branch, with the generated `index.json` |
+
+GitHub requires no status checks before a merge, so check them yourself with `gh pr checks`.
 
 ## Git Hooks (Local)
 
-The project includes local git hooks in `.githooks/`:
+The project includes local git hooks in `.githooks/` (switched on by `yarn start` in `frontend/`):
 
 **post-merge** (runs after `git pull`):
-- Auto-runs `yarn install` and `ddev composer install` if lock files changed
-- Runs `yarn dev` if frontend files changed
-- Runs `ddev craft up` if project config changed
+- `ddev composer install` if `composer.json` or `composer.lock` changed
+- `yarn install` in `frontend/` if `frontend/package.json` or `frontend/yarn.lock` changed
+- A frontend build (`yarn dev`) if anything in `frontend/` changed
+- `ddev craft up` if `config/project/project.yaml` changed
 
 **pre-push**:
 - Runs `ddev craft up` if `config/project/project.yaml` has changed

@@ -1,0 +1,96 @@
+allowLineBreaksInTitles: false
+color: sky
+description: null
+fieldLayouts:
+  c53210ad-8f0b-4472-ae89-7a97bbc426a3:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-10-07T16:04:08+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b4e0e49a-bcd4-4d67-80ad-09ea0d807bd8 # CKEditor table
+            handle: table
+            instructions: null
+            label: Table
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9c2aae4c-fa8b-41d0-adc4-b592bf387f5e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-10-07T16:04:08+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 8be24311-d95b-441d-aeed-00461fcc4cc4 # Plain text (translatable)
+            handle: tableCaption
+            instructions: null
+            label: 'Table caption'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 88c891b9-4dd6-4b7d-ae49-097709e78f5c
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-10-07T16:04:08+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 0c31f4ee-82f8-4d80-9cfe-01286c17cc46 # Mobile table
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: afcea304-fa0c-4872-8d52-fd5c4edbc5b1
+            userCondition: null
+            warning: null
+            width: 50
+        name: Content
+        uid: 31f148c8-7f0e-4867-8949-ae48c7900e5a
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-10-07T16:04:08+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f5036827-2f12-4c47-8a20-6118776dfb23 # Mobile order
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 34c45a98-b148-47e0-9dc4-f92c5851e098
+            userCondition: null
+            warning: null
+            width: 100
+        name: Mobile
+        uid: ebbea4d7-98fc-4196-aa5a-d89c38c2ed8d
+        userCondition: null
+    thumbFieldKey: null
+handle: cellTable
+hasTitleField: false
+icon: table-cells
+name: 'Cell – Table'
+showSlugField: false
+showStatusField: false
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: "{% set m = object.mobileOrder.value %}{{ object.tableCaption ?: ((object.table ?? '')|string|replace('/<[^>]+>/', ' ')|replace('/\\\\s+/', ' ')|trim|truncate(60)) }}{{ m ? ' · ' ~ '#{n} on mobile'|t('site', {n: m}) }}"

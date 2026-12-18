@@ -126,7 +126,7 @@ Metadata plus the (optional) file operations. An update with **no** `frontend`/`
     ]
   },
   "root": {
-    "modify": ["vite.config.js"]
+    "modify": [".githooks/post-merge"]
   }
 }
 ```
@@ -157,9 +157,20 @@ Clint uses [replace-in-file](https://www.npmjs.com/package/replace-in-file). Eac
 - `files` — glob of files to search (e.g. `"../templates/**/*.twig"`).
 - `from` — the pattern. `"/pattern/g"` becomes a **global regex**; anything else is a **literal string**.
 - `to` — the replacement.
+- `optional` — `true` skips the rule when none of its files exist (Clint 0.0.2 or later). Without it, a missing file fails the update.
+
+Projects from before the template move (2026-10-29) keep their templates in `_site/_snippet/…`. Write one optional rule per
+structure, so the update works in both. The old and new paths are in `WHATS-NEW.md`:
+
+```json
+"findAndReplace": [
+  { "files": ["../templates/_site/components/cards/default.twig"], "from": "/gap-3/g", "to": "gap-4", "optional": true },
+  { "files": ["../templates/_site/_snippet/_item/_cards/_default.twig"], "from": "/gap-3/g", "to": "gap-4", "optional": true }
+]
+```
 
 ::: warning Write idempotent rules
-Updates may be re-attempted after a failure, so a rule's `from` must match **only the pre-change state**, so re-running is a no-op. Prefer renaming (`gap-3` → `gap-4`) over appending. Note: a **plain-string** `from` replaces only the **first** occurrence — use the `/.../g` regex form for all occurrences. A rule whose target files don't exist now **fails loudly** rather than silently passing.
+Updates may be re-attempted after a failure, so a rule's `from` must match **only the pre-change state**, so re-running is a no-op. Prefer renaming (`gap-3` → `gap-4`) over appending. Note: a **plain-string** `from` replaces only the **first** occurrence — use the `/.../g` regex form for all occurrences. A rule whose target files don't exist **fails loudly**, unless it has `"optional": true`.
 :::
 
 ### `CHANGELOG.md`
@@ -235,7 +246,7 @@ So whenever you change the frontend in a way other projects should get, do both:
    node dist/cli.js update:new "Fix card spacing"
    ```
 
-   This creates `clint/updates/<today>-fix-card-spacing/` with a prefilled `update.json` and a `CHANGELOG.md` template.
+   This creates `clint/updates/<today>-fix-card-spacing/` with a prefilled `update.json` and a `CHANGELOG.md` template. It also adds the id to the base install's own `frontend/.clint-applied`: the change is already in its code, so new projects must not see the update as pending.
 
 3. **Fill in `update.json`.** Add the `description`, the `issues`/`pr` numbers, any `requires`, and — if the change needs them — the `frontend` / `root` operations:
    - List a file in `modify` **only** if it is in `frontendExcludeFromSync` but must still be updated (e.g. a `js/components-site` component). Regular shared files sync automatically.
@@ -250,11 +261,11 @@ So whenever you change the frontend in a way other projects should get, do both:
    node dist/cli.js update:index
    ```
 
-   This walks the folders, validates each one (must have `update.json` + `CHANGELOG.md`, `id` must equal the folder name, JSON must be valid), assigns `seq`, and writes a **gitignored** preview of `clint/updates/index.json`. There is nothing to commit — it is a local check that catches structural errors before CI does.
+   This walks the folders, validates each one (must have `update.json` + `CHANGELOG.md`, `id` must equal the folder name and be listed in `frontend/.clint-applied`, JSON must be valid), assigns `seq`, and writes a **gitignored** preview of `clint/updates/index.json`. There is nothing to commit — it is a local check that catches structural errors before CI does.
 
-6. **Open a PR into `develop`.** It contains your update folder and the real frontend change, and no manifest. CI (`clint-update-index`) validates the folders and fails if `index.json` was committed by mistake.
+6. **Open a PR into `develop`.** It contains your update folder, the new id in `frontend/.clint-applied` and the real frontend change, and no manifest. CI (`clint-update-index`) validates the folders and fails if `index.json` was committed by mistake.
 
-7. **Merge.** On merge to `develop`, the `clint-publish-updates` workflow regenerates the manifest, commits it on top of develop's tree, and force-updates the **`clint-updates`** channel branch to that commit. From that moment, every project's Clint sees your update as pending and can apply it.
+7. **Merge.** On merge to `develop`, the `clint-publish-updates` workflow regenerates the manifest, leaves out the base install's own `.clint-applied` (a project keeps its own), commits it on top of develop's tree, and force-updates the **`clint-updates`** channel branch to that commit. From that moment, every project's Clint sees your update as pending and can apply it.
 
 ### Rules to remember
 

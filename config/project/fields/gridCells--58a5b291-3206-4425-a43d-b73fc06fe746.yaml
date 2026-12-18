@@ -1,0 +1,197 @@
+columnSuffix: null
+handle: gridCells
+instructions: 'One block per column, from left to right. The number of blocks must match the layout.'
+name: 'Grid cells'
+searchable: true
+settings:
+  createButtonLabel: 'Add column content'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - c35fafba-d153-47fa-9605-ea42c82ffa0e # Cell – Text
+        -
+          - name
+          - Text
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 252611a8-3807-4ee3-9bfc-50e114785354 # Cell – Image
+        -
+          - name
+          - Image
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - d449dd78-c23f-4b8f-9977-f56757cffc91 # Cell – Image gallery
+        -
+          - name
+          - 'Image gallery'
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - a60ffb3a-bbf9-46f3-add4-078402eed1ef # Cell – Quote
+        -
+          - name
+          - Quote
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 3bcba86c-5585-4358-91c0-03fcb5367890 # Cell – Video
+        -
+          - name
+          - Video
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 02d51716-24b5-4226-8fc7-021b544878d6 # Cell – Table
+        -
+          - name
+          - Table
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - fcb6c47e-3467-461b-9538-a3a9bc1cf954 # Cell – Card
+        -
+          - name
+          - Card
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - b24fc04d-b09a-4c5e-a3e8-abe55754cca1 # Cell – Person
+        -
+          - name
+          - Person
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 6d3275c1-36e2-4b8e-a579-e5364f2a8ed1 # Cell – Numbers
+        -
+          - name
+          - Numbers
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - a99a20f9-dd43-4710-b917-717ef4b4b4b4 # Cell – Form
+        -
+          - name
+          - Form
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 03cc5cce-1686-4261-bceb-055f818990f5 # Cell – FAQ
+        -
+          - name
+          - FAQ
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 6b0652b6-6958-406c-b339-658bb7de1ccc # Cell – Embed
+        -
+          - name
+          - Embed
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 20b03862-fbca-48d3-a5ba-535fb6ff8459 # Cell – Call to action
+        -
+          - name
+          - 'Call to action'
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 636bcd16-19df-414e-8a14-5443a3bc8d8c # Cell – Overview
+        -
+          - name
+          - Overview
+        -
+          - group
+          - 'Dynamic data'
+    -
+      __assoc__:
+        -
+          - uid
+          - 7be55f5e-987d-4988-8161-1e2b325eeb47 # Cell – Team
+        -
+          - name
+          - Team
+        -
+          - group
+          - 'Dynamic data'
+    -
+      __assoc__:
+        -
+          - uid
+          - 25e9c1c5-3f06-4c08-a851-a43223b6a46d # Cell – Partners
+        -
+          - name
+          - Partners
+        -
+          - group
+          - 'Dynamic data'
+  includeTableView: false
+  maxEntries: 3
+  minEntries: 1
+  pageSize: 50
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: true
+  viewMode: cards-grid
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix
